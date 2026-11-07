@@ -1,0 +1,49 @@
+# Intent: proto-kit
+
+Date: 2026-11-07. Status: approved.
+
+## Problem
+
+Validating a new product idea means seeing it and clicking through it early. Current tools don't cover that.
+
+spec-kit and the method in the "AI-native SDLC playbook" article take an idea to production through written documents approved step by step. Neither helps you explore fast, and neither shows you anything visual. spec-kit asks few questions on purpose and fills the rest with assumptions.
+
+BMAD, Superpowers and GSD ask guided questions before coding, but they ask them about text. Claude Design builds prototypes, and edge cases only show up if you remember to ask for them.
+
+No tool asks you about the prototype while you use it. So the doubts about what each screen should do come up late, once there is production code.
+
+## Proposed outcome
+
+A kit that asks its questions on the prototype itself.
+
+1. At the start it asks the minimum. What the product is, who it is for and what the main flows are.
+2. In one or two minutes it generates a static HTML prototype with fake data.
+3. It walks you through it step by step, and at each step it asks "what did you expect here?".
+4. You say OK, or you say what you want instead. Claude changes the HTML and the browser reloads on its own.
+5. You choose the depth, by level or by number of rounds. The order is idea, main flows, subflows, edge cases and connections.
+
+The kit is a single Claude Code skill, started with `/proto-kit`. Its folder holds the output templates, the question catalog and the reload script. In the MVP you answer in the Claude Code terminal. The next planned version puts the questions in a panel inside the prototype.
+
+The kit leaves a folder with `idea.md`, `flows.md`, `spec.md`, `decisions.md`, `for-the-team.md` and `prototype/`. If the product has an agent, it adds `agent.md`. If you ask for it, it adds `competitors.md`. `spec.md` follows the spec-kit format, with each criterion pointing to its flow step, so a technical team can continue with spec-kit.
+
+It works if a real product idea goes through the kit end to end, and the per-step questions surface cases that were not in the initial idea.
+
+## Affected users and systems
+
+- Users. The author first, who tests it alone before showing it. Then anyone who wants to validate a new product idea before building it.
+- Systems. Claude Code, where the kit runs. A local auto-reload server while the prototype is being built. spec-kit as the destination of `spec.md`, with no direct dependency.
+
+## Constraints
+
+- New products and throwaway prototypes only. It does not cover features of existing products and does not reach production.
+- Its own tool, not a spec-kit extension. It borrows ideas and templates from spec-kit, BMAD, Kiro and the article.
+- The output is static HTML that opens with a double click, with no backend and no database. The local server only exists while building.
+- No Claude Design. No design system of its own. Colors come from the reference competitor or from the user.
+- If the product has an agent, the prototype simulates it.
+- Each product's output goes in that product's own folder, never inside this repo.
+- MVP first, no over-engineering. Each step (intent, spec, plan) is approved before moving on.
+
+## Open questions
+
+1. Categories and questions for each level (idea, flows, subflows, edge cases, connections). The author defines them.
+2. Whether spec-kit's `assess` extension can serve the idea phase.
