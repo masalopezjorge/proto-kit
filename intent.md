@@ -22,7 +22,7 @@ A kit that asks its questions on the prototype itself.
 4. In one or two minutes it generates a static HTML prototype with fake data.
 5. It walks you through it step by step, and at each step it asks "what did you expect here?".
 6. You say OK, or you say what you want instead. Claude changes the HTML and the browser reloads on its own.
-7. You choose the depth, by level or by number of rounds. The order is idea, main flows, subflows, edge cases and connections. The shortest stop is the idea and the market check alone, with no prototype, for sorting through many ideas quickly.
+7. You choose the depth, by level or by number of rounds. The order is idea, main flow, features and variants, edge cases and connections. The shortest stop is the idea and the market check alone, with no prototype, for sorting through many ideas quickly.
 8. It closes with six criteria adapted from spec-kit's `assess` extension, using what came up in the walkthrough as evidence.
 
 The kit is a single Claude Code skill, started with `/proto-kit`. Its folder holds the output templates, the question catalog and the reload script. In the MVP you answer in the Claude Code terminal. The next planned version puts the questions in a panel inside the prototype.
@@ -50,4 +50,4 @@ It works if a real product idea goes through the kit end to end, and the per-ste
 
 ## Open questions
 
-1. Categories and questions for each level. The idea level is closed (see `categories.md`). Main flows, subflows, edge cases and connections are still open. The author defines them.
+1. Categories and questions for each level. Idea, main flow, and features and variants are closed (see `categories.md`). Edge cases and connections are still open. The author defines them.

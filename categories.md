@@ -1,6 +1,6 @@
 # Question catalog
 
-Status: idea and main flow levels closed on 2026-11-30. Subflows, edge cases and connections are not defined yet.
+Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases and connections are not defined yet.
 
 ## Level 1: idea
 
@@ -88,3 +88,71 @@ The level closes when the user and the kit agree and the answer to the first que
 ### What it writes
 
 Each step with an OK goes to `spec.md` as "when X happens, the system does Y" (the EARS format used by Kiro). The happy path is the top priority user story, in spec-kit terms.
+
+## Level 3: features and variants
+
+This level was called "subflows". The word covered two different things:
+
+- Variant: the same flow with another input, another output or another step in the middle. Uploading the exam on paper, against writing it on a tablet.
+- Feature: something else the same person can do. A home page, a history, "my weak topics". Roughly a tab of the product.
+
+### A. Where the candidates come from
+
+1. The "for later" list from the walkthrough.
+2. The cases from "what will you be able to do" (idea level) that the main flow did not cover.
+3. The variants that came up when asking "how does this arrive in real life?".
+4. What the kit proposes: up to five, each with one line of why.
+
+### B. How the kit proposes
+
+Four fixed lenses, so it does not invent at random.
+
+- Before and after. What the person does just before reaching the flow and just after getting the result.
+- The second time. What they need when they come back: history, progress, memory.
+- Competitors. What they have that is missing here, and what your difference requires.
+- Generic. Sign in, settings, first visit. Proposed marked as generic. If it goes in, it is faked: a screen with a button.
+
+### C. Filter: is it the same person?
+
+If another person would use the feature, it is probably another product. The kit sets it aside in its own list and says so. It is a warning, and the user decides. A parent who pays and wants to see their child's progress is another person and the same product.
+
+### D. Prioritization: the kit proposes, the user reorders
+
+For each candidate the kit says three things:
+
+- Value: high, medium or low, and which pain from the idea it answers. If it answers none, it says so.
+- Effort to build it for real: high, medium or low, with one line of why. "User accounts: high, and shows nothing new." "A form: low."
+- Proposed version: MVP, V2 or V3.
+
+What lands in MVP goes into the prototype. The rest goes to `for-the-team.md` with its version. The user can move any of them by hand.
+
+The effort is a rough estimate, made with no architecture in sight. It is marked as an estimate, and it is the first thing the team corrects.
+
+### E. Each feature that goes in repeats the level 2 cycle
+
+The user gives the steps, the diagram grows, the screens are generated and walked through with the same questions. Two more, once per feature:
+
+1. Where do you enter from, and where do you return when you finish?
+2. Does it change anything on a screen of the main flow?
+
+### F. When to stop
+
+No limit on the number. Two brakes, both warnings:
+
+- If the user cannot give the steps of a feature precisely, the kit says so and offers two ways out: leave it on the list, or add a generic version marked as such.
+- At three features on top of the main flow, the kit says so once and asks whether to go on.
+
+API connections, server responses and long waits belong to level 5 (connections) and to the "for the team" list.
+
+## Level 4: edge cases
+
+Not defined. Starting questions for the author:
+
+1. Which edge cases do you always look for first? For example: a screen with no data, an error, a badly made input, a long wait, the user leaving the path.
+2. Which deserve a screen in the prototype, and which only a line in the spec?
+3. If the product has an agent, what do you test on it? For example: it gets it wrong, it is asked about something else, the user only chats and does no work.
+4. When do you stop looking?
+
+## Level 5: connections
+
+Not defined.
