@@ -1,6 +1,6 @@
 # Question catalog
 
-Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases and connections are not defined yet.
+Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections are not defined yet.
 
 ## Level 1: idea
 
@@ -144,14 +144,54 @@ No limit on the number. Two brakes, both warnings:
 
 API connections, server responses and long waits belong to level 5 (connections) and to the "for the team" list.
 
+### G. If a feature is an agent
+
+Before its steps, the kit asks three questions to define it:
+
+1. What is it for, in one line?
+2. Is it a chat on the side, or does it act inside the product (clicks, fills in, draws)?
+3. What can it take in: text, screenshots, files?
+
+Where it gets its information, which tools it uses and which backend algorithms it calls belong to level 5.
+
+In the prototype the agent is simulated, with answers written in advance. It shows the flow and how the agent fails. It does not measure the agent.
+
 ## Level 4: edge cases
 
-Not defined. Starting questions for the author:
+Edge cases are here to sharpen the definition, not to test the product. The prototype has no backend: nothing real can break. One filter for the whole level: a case goes in only if its answer changes a screen or the definition.
 
-1. Which edge cases do you always look for first? For example: a screen with no data, an error, a badly made input, a long wait, the user leaving the path.
-2. Which deserve a screen in the prototype, and which only a line in the spec?
-3. If the product has an agent, what do you test on it? For example: it gets it wrong, it is asked about something else, the user only chats and does no work.
-4. When do you stop looking?
+Robustness checks go to `for-the-team.md` as QA work for the built product: many clicks, real latency, file size, very long inputs.
+
+### A. The kit proposes, the user accepts
+
+For each flow, the kit proposes up to five cases, each with one line of why. They are ordered by how much they would change the definition. The user accepts or rejects each one, and can add their own.
+
+### B. Four fixed lenses
+
+- No data. The screen the first time, or when there is nothing to show.
+- Bad input. Wrong format, missing field, a value that makes no sense.
+- Limits with a threshold. A number above which the product behaves differently. Shown as a range, not as an error. Example: green below 500 items, amber from 10,000, red from 15,000.
+- Leaving the path. The user goes back, skips a step or stops halfway.
+
+If a feature is an agent, four more:
+
+- It gets it wrong.
+- It is asked about something else.
+- It does not know, or cannot do it.
+- It takes long.
+
+### C. A screen state or a line in the spec
+
+- The case falls on the main flow and can be seen: it becomes a state of that screen. Each screen with states has a switcher (normal, empty, error, limit), instead of new screens.
+- Anything else: one line in `spec.md`, as "if X happens, the system does Y" (the EARS form for unwanted behaviour).
+
+### D. Testing the agent
+
+The agent is tested against what is already written: the spec and, if there is one, the list of frequent questions. Those answers are the test set. For each agent case accepted, the prototype shows what the product does when the agent fails: it says it does not know, it points to the source, it hands back to the user.
+
+### E. When to stop
+
+When the user says enough, or when the five proposals of each flow have been accepted or rejected. It is a prototype: the aim is a middle point, not full coverage.
 
 ## Level 5: connections
 
