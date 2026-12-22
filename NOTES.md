@@ -10,7 +10,7 @@ Last updated: 2026-12-22.
 
 ## Pending
 
-1. `spec.md`, one page, with the plan at the end. The author approves it.
+1. Done 2026-12-22: `spec.md` approved. Follow its plan, starting with the Basecoat check.
 2. Build the skill: `SKILL.md`, output templates, the reload script.
 3. Check that Claude writes Basecoat class names correctly by generating a real screen. If not, add a cheat sheet to the skill or fall back to daisyUI.
 4. End-to-end test with a real idea, in a folder outside this repo (`~/Documents/GitHub/protos/<idea>/`, one local git repo per idea).

@@ -1,0 +1,69 @@
+# Spec: proto-kit
+
+Date: 2026-12-22. Status: approved. Builds on `intent.md` and `categories.md`.
+
+## What the user does
+
+1. Types `/proto-kit` in Claude Code, with an idea in mind. The kit asks for a short name and the depth: idea only, up to a level (main flow, features, edge cases, connections), or a number of rounds.
+2. Answers the level questions in the terminal, in their own language. The kit asks them in the order of `categories.md`.
+3. Opens the prototype once, in the browser. From then on the browser reloads on its own after every change.
+4. At the end, gets the folder with the files below, and the verdict: go on, clarify first, or drop.
+
+## Requirements
+
+1. When the kit starts, it creates the idea folder in the place the user names (default: `~/Documents/GitHub/protos/<name>/`), runs `git init` there, and writes nothing inside the kit's own folder.
+2. When a level closes, the kit commits the folder with the level's name. The history of the idea is the git log.
+3. When the user stops halfway and later runs `/proto-kit` in the same folder, the kit reads the files, says which level it reached, and continues from there.
+4. The kit follows `categories.md` level by level and does not skip a question the catalog marks as fixed. Limits and brakes (five edge cases per flow, the warning at three features) are as the catalog says.
+5. The market check uses web search. Each point is one sentence with a link. Anything without a source is marked as an assumption.
+6. Before the first screen, the kit draws the main flow in Mermaid and waits for OK. Connections (level 5) are added to the same diagram as boxes linked to their step.
+7. The prototype is static HTML that works with a double click: `prototype/index.html`, one section per screen, navigation by hash (`#upload`, `#result`), Basecoat UI copied into `prototype/vendor/`, fake data inline. No build step, no framework.
+8. Screens with accepted edge cases carry a state switcher (normal, empty, loading, error, limit). A simulated agent answers from a list of answers written in advance.
+9. `prototype/flow.html` shows the diagram. It is the only page that needs the network, for Mermaid.
+10. While building, `serve.py` (Python standard library, no installs) serves `prototype/` on localhost and reloads the open page when a file changes. The reload code is added by the server, so the delivered HTML stays clean.
+11. In the walkthrough, the kit names the screen to look at, says why it exists in one line, and asks "what did you expect here?" plus the one question for that type of step. An OK becomes an EARS line in `spec.md`. A change is applied to the HTML before the next screen.
+12. Answers that belong to "for the team" or "for later" are written down at once and the walkthrough moves on.
+13. The close rates the six criteria with evidence from the walkthrough. Without at least sufficient evidence, the verdict is never "go on".
+
+## What it writes
+
+| File | Content | From level |
+|---|---|---|
+| `idea.md` | The seven answers, the market check, the six criteria and the verdict | 1 |
+| `flows.md` | The Mermaid diagram and the steps of each flow | 1 |
+| `spec.md` | spec-kit format: user stories by priority, EARS requirements, each pointing to its flow step | 2 |
+| `decisions.md` | Each change asked for in the walkthrough: what was there, what the user wanted, why | 2 |
+| `for-the-team.md` | The flow in three sentences, technical limits, features by version, QA checks, the connections table | 2 |
+| `agent.md` | The three definition questions, the written answers, the agent cases | 3, if there is an agent |
+| `competitors.md` | The longer study, only if asked for | 1, optional |
+| `prototype/` | `index.html`, `flow.html`, `vendor/` | 1 (diagram), 2 (screens) |
+
+## Skill layout
+
+```
+skill/
+  SKILL.md          the run: start, levels, walkthrough, close, resume
+  categories.md     moved here from the repo root
+  templates/        one file per output above
+  prototype/        index.html shell, flow.html, vendor/basecoat 1.3.0
+  serve.py          the reload server
+```
+
+Installed with a link: `ln -s <repo>/skill ~/.claude/skills/proto-kit`. `intent.md`, `spec.md` and the README stay at the root.
+
+## Out of scope
+
+Publishing the prototype, the question panel inside the prototype, a real agent, a backend, features of existing products.
+
+## Plan
+
+Each step ends with something the author can check.
+
+1. **Basecoat check.** Build the prototype shell and two real screens of a sample idea by hand from Claude. Check: the class names are right and it opens with a double click. If not, add a cheat sheet to the skill, or switch to daisyUI.
+2. **Reload server.** `serve.py`. Check: edit a screen and the browser reloads with no click.
+3. **Templates.** The eight outputs above, empty, in English. The kit writes them in the user's language.
+4. **SKILL.md.** The run, levels 1 and 2 first. Check: a dry run of the idea level and the market check, with no prototype.
+5. **Levels 3 to 5** in SKILL.md: features, state switcher, agent, connection boxes.
+6. **End-to-end test** with the maths tutor idea, in `~/Documents/GitHub/protos/maths-tutor/`, all five levels. Note which questions surfaced something new and which ones added nothing. Fix the catalog with that.
+7. **README**: the step before spec-kit, credit to `assess`, install line.
+8. **Remote and push**, only when the author says so.
