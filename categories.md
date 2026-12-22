@@ -1,6 +1,6 @@
 # Question catalog
 
-Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections are not defined yet.
+Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections closed on 2026-12-22. All five levels are closed.
 
 ## Level 1: idea
 
@@ -182,7 +182,7 @@ If a feature is an agent, four more:
 
 ### C. A screen state or a line in the spec
 
-- The case falls on the main flow and can be seen: it becomes a state of that screen. Each screen with states has a switcher (normal, empty, error, limit), instead of new screens.
+- The case falls on the main flow and can be seen: it becomes a state of that screen. Each screen with states has a switcher (normal, empty, loading, error, limit), instead of new screens.
 - Anything else: one line in `spec.md`, as "if X happens, the system does Y" (the EARS form for unwanted behaviour).
 
 ### D. Testing the agent
@@ -195,4 +195,42 @@ When the user says enough, or when the five proposals of each flow have been acc
 
 ## Level 5: connections
 
-Not defined.
+A connection is anything that would need a backend: an outside service, the customer's data, an export, an agent's sources and tools. In the prototype all of them are simulated. The aim of this level is to make visible the work that a working-looking screen hides, not to make it work.
+
+### A. Inventory
+
+The kit lists the connections the flows need, with five fixed lenses:
+
+- Outside services. Payments, email, sign-in, maps.
+- The customer's data. Spreadsheets, an ERP, files they already have.
+- What goes out. Exports, and what is handed to another product or another person.
+- The agent, if there is one. Where it gets its information, which tools it uses, which backend algorithms it calls.
+- Generic. Accounts, roles, notifications, settings.
+
+They are drawn as boxes beside the flow diagram from level 1, linked to the step that needs them. The user says OK or adds and removes.
+
+### B. Four questions per connection
+
+The kit asks only what the product owner decides:
+
+1. What data or service is needed, and what for?
+2. How up to date does it have to be?
+3. Who can see it or use it? Roles and permissions.
+4. What does the user see while waiting, and if it fails?
+
+What the team decides is not asked. It goes to `for-the-team.md` as open questions: which system the data comes from, how it is sent, how long it really takes, its limits, and the accounts and keys it needs.
+
+### C. In the prototype
+
+- On the main flow, the connection is simulated inside the screen, with believable data. Where the data comes from is shown when it matters to the user.
+- A simulated wait is the loading state of the level 4 switcher.
+- A failed connection is one line in `spec.md`, unless it was accepted as an edge case in level 4. The line says a connector is needed there.
+- Generic connections get no screen. They appear only in the diagram and in `for-the-team.md`.
+
+### D. What it writes
+
+A table in `for-the-team.md`, one row per connection: what it is, what the product needs from it, who owns it, what happens when it is not available, and how it was simulated.
+
+### E. When to stop
+
+When every connection in the inventory has its row. There is no cap on the number: an inventory is either complete or not useful. The four questions per connection are the brake.
