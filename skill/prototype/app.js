@@ -33,6 +33,16 @@
     });
   }
 
+  // <button data-done="Saved">Save</button>: shows the answer for a moment, then goes back.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-done]');
+    if (!b || b.hasAttribute('data-confirmed')) return;
+    const before = [...b.childNodes];
+    b.setAttribute('data-confirmed', '');
+    b.replaceChildren(b.dataset.done);
+    setTimeout(() => { b.replaceChildren(...before); b.removeAttribute('data-confirmed'); }, 1500);
+  });
+
   addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
   show();
 })();

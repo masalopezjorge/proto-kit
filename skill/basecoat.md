@@ -3,7 +3,7 @@
 Read this before writing any screen. Two mistakes come out by default when writing from memory:
 
 1. **Variants are attributes, not classes.** `btn-outline`, `badge-secondary` and `alert-destructive` are the pre-1.0 names and have no style here.
-2. **There are no Tailwind utilities.** `flex`, `grid`, `gap-4`, `p-6`, `w-full`, `text-sm` do nothing. Use `layout.css`: `stack`, `stack-sm`, `row`, `between`, `end`, `cols-2`, `cols-3`, `title`, `figure`, `muted`, `num`. For anything else, write a rule in `layout.css` or an inline style with the theme variables (`--primary`, `--muted-foreground`, `--border`).
+2. **There are no Tailwind utilities.** `flex`, `grid`, `gap-4`, `p-6`, `w-full`, `text-sm` do nothing. Use `layout.css`: `stack`, `stack-sm`, `row`, `between`, `end`, `cols-2`, `cols-3`, `title`, `figure`, `muted`, `num`, `main-action`. For anything else, write a rule in `layout.css` or an inline style with the theme variables (`--primary`, `--muted-foreground`, `--border`).
 
 ## Variants
 
@@ -63,6 +63,18 @@ Read this before writing any screen. Two mistakes come out by default when writi
 The menu (`sidebar`, `scrollbar`, `topbar`, `menu-button`) is already in the shell: only change its links. For rounder corners, set `--radius` next to `--primary` in `index.html`.
 
 Open a dialog with `document.getElementById('dlg').showModal()`. Dark mode is `<html class="dark">`.
+
+## Five UX rules
+
+They apply to every screen. If the user asks for something else, the user wins.
+
+1. **One main action per screen.** Only one `btn` with the default variant, the rest `outline` or `ghost`. It carries the class `main-action` (taller, and full width on a phone) and sits right after what the user has just read or filled in, not in a far corner.
+2. **Few choices at once.** Around three visible options per decision. If there are more, show the usual ones and put the rest behind "More". Never drop an option the user asked for.
+3. **Every action answers.** If the click stays on the screen, `<button class="btn" type="button" data-done="Saved">Save</button>` changes its text for a moment. If it goes to another screen, that screen says what has just happened.
+4. **No silent waits.** The prototype answers at once. Where the real product will take more than about half a second (an agent, a file, an outside service), add a loading state that says what it is doing.
+5. **One thing in focus.** A short decision that interrupts goes in a `dialog`, which dims the rest. Never a dialog on top of another, and no dialog for something that fits on the screen.
+
+No decorative animation: the prototype is there to test the flow.
 
 ## States
 
