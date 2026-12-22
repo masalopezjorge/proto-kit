@@ -43,7 +43,7 @@ Date: 2026-12-22. Status: approved. Builds on `intent.md` and `categories.md`.
 ```
 skill/
   SKILL.md          the run: start, levels, walkthrough, close, resume
-  categories.md     moved here from the repo root
+  categories.md     the question catalog
   templates/        one file per output above
   basecoat.md       cheat sheet: real variants and markup, read before writing a screen
   prototype/        index.html shell, layout.css, app.js (screens and states), flow.html, vendor/ (Basecoat 1.3.0)

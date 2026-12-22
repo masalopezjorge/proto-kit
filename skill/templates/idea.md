@@ -4,6 +4,8 @@
 
 Date: [date]. Depth chosen: [idea only | up to level N | N rounds]. Closed levels: [idea, main flow, ...].
 
+Look: [brand color, reference product, what to avoid. Leave the line out if there is no prototype]
+
 ## The idea
 
 1. **Problem.** [What it solves]

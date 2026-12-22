@@ -229,7 +229,7 @@ What the team decides is not asked. It goes to `for-the-team.md` as open questio
 
 ### D. What it writes
 
-A table in `for-the-team.md`, one row per connection: what it is, what the product needs from it, who owns it, what happens when it is not available, and how it was simulated.
+A table in `for-the-team.md`, one row per connection: what it is, what the product needs from it, how up to date it has to be, who sees it or uses it, who owns it, what happens when it is not available, and how it was simulated.
 
 ### E. When to stop
 

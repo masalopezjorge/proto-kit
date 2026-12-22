@@ -49,10 +49,18 @@ Read this before writing any screen. Two mistakes come out by default when writi
   <footer><button class="btn" type="button" onclick="this.closest('dialog').close()">Close</button></footer>
 </div></dialog>
 
+<article class="item" data-variant="outline">
+  <figure><span class="avatar"><span>MR</span></span></figure>
+  <section><h3>Title</h3><p>Text</p></section>
+  <aside><button class="btn" data-size="sm" type="button">Action</button></aside>
+</article>
+
 <!-- chat, for a simulated agent -->
 <div class="message"><div><div class="bubble" data-variant="muted"><div>Agent</div></div></div></div>
 <div class="message" data-align="end"><div><div class="bubble"><div>User</div></div></div></div>
 ```
+
+The menu (`sidebar`, `scrollbar`, `topbar`, `menu-button`) is already in the shell: only change its links. For rounder corners, set `--radius` next to `--primary` in `index.html`.
 
 Open a dialog with `document.getElementById('dlg').showModal()`. Dark mode is `<html class="dark">`.
 
