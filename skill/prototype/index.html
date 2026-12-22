@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product name</title>
+  <link rel="stylesheet" href="vendor/basecoat.min.css">
+  <link rel="stylesheet" href="layout.css">
+  <style>
+    /* Brand: change these two and the whole prototype follows. */
+    :root { --primary: oklch(0.205 0 0); --primary-foreground: oklch(0.985 0 0); }
+  </style>
+  <script src="vendor/basecoat.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar" data-side="left">
+    <nav aria-label="Main">
+      <header><strong>Product name</strong></header>
+      <section class="scrollbar">
+        <div role="group" aria-labelledby="nav-main">
+          <h3 id="nav-main">Main flow</h3>
+          <ul>
+            <li><a href="#first"><span>First screen</span></a></li>
+          </ul>
+        </div>
+      </section>
+    </nav>
+  </aside>
+  <main>
+    <div class="topbar menu-button">
+      <button class="btn" data-variant="outline" data-size="sm" type="button" onclick="document.getElementById('sidebar').toggle()">Menu</button>
+    </div>
+
+    <!-- One section per screen. Add data-state blocks only when a screen has more than one state. -->
+    <section class="screen stack" id="first">
+      <header><h1 class="title">First screen</h1></header>
+    </section>
+  </main>
+</body>
+</html>

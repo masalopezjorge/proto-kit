@@ -45,7 +45,8 @@ skill/
   SKILL.md          the run: start, levels, walkthrough, close, resume
   categories.md     moved here from the repo root
   templates/        one file per output above
-  prototype/        index.html shell, flow.html, vendor/basecoat 1.3.0
+  basecoat.md       cheat sheet: real variants and markup, read before writing a screen
+  prototype/        index.html shell, layout.css, app.js (screens and states), flow.html, vendor/ (Basecoat 1.3.0)
   serve.py          the reload server
 ```
 
