@@ -12,7 +12,7 @@ Last updated: 2026-12-22.
 
 1. Done 2026-12-22: `spec.md` approved. Follow its plan, starting with the Basecoat check.
 2. Build the skill: `SKILL.md`, output templates, the reload script.
-3. Done 2026-12-22: Basecoat check (step 1 of the plan). Basecoat stays, with a cheat sheet. From memory, Claude writes the pre-1.0 variant classes and Tailwind utilities that the standalone CSS does not include. `skill/basecoat.md` and `layout.css` cover both. Sample in `~/Documents/GitHub/protos/basecoat-check/`. `flow.html` is still to be built. Next: `serve.py`.
+3. Done 2026-12-22: Basecoat check (step 1 of the plan). Basecoat stays, with a cheat sheet. From memory, Claude writes the pre-1.0 variant classes and Tailwind utilities that the standalone CSS does not include. `skill/basecoat.md` and `layout.css` cover both. Sample in `~/Documents/GitHub/protos/basecoat-check/`. `serve.py` (step 2) and `flow.html` done the same day. `flow.html` pins Mermaid 13.0.0 with an integrity hash; that version also puts the `mermaid` class on the SVG, so its styles target `pre.mermaid`. Next: the templates (step 3).
 4. End-to-end test with a real idea, in a folder outside this repo (`~/Documents/GitHub/protos/<idea>/`, one local git repo per idea).
 5. README, with the line that says this is the step before spec-kit and credits `assess`.
 6. No remote yet. Create it and push only when the author says so.

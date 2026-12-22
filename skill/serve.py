@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Serve a prototype folder on localhost and reload the open page when a file changes.
+
+Usage: python3 serve.py <prototype folder> [port]
+
+The reload script is added to the HTML as it is served. Files on disk are never touched.
+"""
+import http.server
+import os
+import sys
+
+SNIPPET = b"""<script>
+(() => {
+  let seen;
+  setInterval(async () => {
+    try {
+      const now = await (await fetch('/__version')).text();
+      if (seen !== undefined && now !== seen) location.reload();
+      seen = now;
+    } catch {} // server stopped: keep the page as it is
+  }, 500);
+})();
+</script>
+"""
+
+
+def version(root):
+    """Changes when any file is edited, added or removed."""
+    files = []
+    for folder, _, names in os.walk(root):
+        for name in names:
+            path = os.path.join(folder, name)
+            try:
+                info = os.stat(path)
+            except FileNotFoundError:
+                continue
+            files.append((path, info.st_mtime_ns, info.st_size))
+    return str(hash(tuple(sorted(files))))
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/__version":
+            return self.reply(version(self.directory).encode(), "text/plain")
+        path = self.translate_path(self.path)
+        if os.path.isdir(path):
+            path = os.path.join(path, "index.html")
+        if path.endswith(".html") and os.path.isfile(path):
+            with open(path, "rb") as file:
+                html = file.read()
+            head, tag, tail = html.rpartition(b"</body>")
+            page = head + SNIPPET + tag + tail if tag else html + SNIPPET
+            return self.reply(page, "text/html; charset=utf-8")
+        super().do_GET()
+
+    def reply(self, body, kind):
+        self.send_response(200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+def main():
+    if len(sys.argv) not in (2, 3):
+        sys.exit(__doc__)
+    root = os.path.abspath(sys.argv[1])
+    if not os.path.isfile(os.path.join(root, "index.html")):
+        sys.exit(f"No index.html in {root}")
+    first = int(sys.argv[2]) if len(sys.argv) == 3 else 4170
+
+    def handler(*args):
+        return Handler(*args, directory=root)
+
+    for port in range(first, first + 20):
+        try:
+            server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+            break
+        except OSError:
+            continue
+    else:
+        sys.exit(f"No free port from {first} to {first + 19}")
+    print(f"http://localhost:{port}/", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()

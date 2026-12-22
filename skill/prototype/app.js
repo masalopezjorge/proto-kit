@@ -31,9 +31,8 @@
       if (a.getAttribute('href') === `#${screen.id}`) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    scrollTo(0, 0);
   }
 
-  addEventListener('hashchange', show);
+  addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
   show();
 })();

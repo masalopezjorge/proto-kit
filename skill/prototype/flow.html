@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow: Product name</title>
+  <link rel="stylesheet" href="vendor/basecoat.min.css">
+  <link rel="stylesheet" href="layout.css">
+  <style>
+    pre.mermaid { visibility: hidden; text-align: center; overflow-x: auto; }
+    pre.mermaid[data-processed] { visibility: visible; }
+    pre.mermaid svg { margin: 0 auto; }
+  </style>
+  <!-- The only file of the prototype that needs the network. -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous" defer></script>
+</head>
+<body>
+  <main class="screen stack">
+    <header class="row between"><h1 class="title">Flow</h1><a class="btn" data-variant="outline" data-size="sm" href="index.html">Open the prototype</a></header>
+    <div class="alert" id="offline" hidden><h2>The diagram could not be drawn</h2><section>It needs an internet connection. The steps are also in flows.md.</section></div>
+
+    <!-- Same diagram as in flows.md. Steps are boxes, yes or no points are diamonds.
+         Connections (level 5) use :::connection and a dotted line to the step that needs them. -->
+    <pre class="mermaid">
+flowchart TD
+  first["First step"] --> ask{"Yes or no?"}
+  ask -->|Yes| last["Last step"]
+  ask -->|No| first
+  classDef connection stroke-dasharray: 5 4,fill:#fafafa,stroke:#a1a1aa,color:#52525b
+    </pre>
+  </main>
+  <script>
+    addEventListener('load', async () => {
+      try {
+        mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+        await mermaid.run();
+      } catch (error) {
+        console.error(error);
+        document.getElementById('offline').hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
