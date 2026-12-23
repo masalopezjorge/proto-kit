@@ -28,7 +28,7 @@ The technical side stays out of the way. File sizes, accounts, latency and data 
 
 ## An example: Method Marks
 
-Something I would have liked to have as a student: do every maths past paper by hand on a tablet, with a tutor that gives hints and marks each line like an examiner. This is its flow, drawn with the kit:
+Something I wish I had had as a student: doing every maths past paper by hand on a tablet, with a tutor that gives hints and marks each line like an examiner. This is its flow, drawn with the kit:
 
 ```mermaid
 flowchart TD
@@ -66,7 +66,7 @@ Each one can be the last.
 
 | Level | What it settles |
 |---|---|
-| 1. Idea | The definition, the market check and the flow diagram |
+| 1. Idea | The definition, the market check and the flow diagram. For a quick look at many ideas, stop before the diagram |
 | 2. Main flow | The screens of the one path that matters, walked through one by one |
 | 3. Features and variants | What else goes in, by value and effort: MVP, V2 or V3 |
 | 4. Edge cases | What happens with no data, bad input, a limit, or when someone leaves the path |
@@ -80,20 +80,20 @@ They are good, and several work well before or after this one. As of December 20
 
 | Tool | What it is great at | What proto-kit does differently |
 |---|---|---|
-| [spec-kit](https://github.com/github/spec-kit) | Taking a specification to working code. Its `assess` extension also judges ideas, in documents | Asks you about the screens. The spec it leaves has the format spec-kit continues from |
+| [spec-kit](https://github.com/github/spec-kit) | Taking a specification to working code. Its `assess` extension also judges ideas, in documents | Asks you about the screens. It leaves a spec in a format spec-kit can pick up from |
 | [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | A full agile team of agents, from planning to verified code | One skill and one conversation. It stops at the prototype |
 | [Superpowers](https://github.com/obra/superpowers) | Finding out what you want before building, with mockups when a question is visual | The prototype is the interview, screen by screen, next to a market check and a verdict |
-| [Kiro](https://kiro.dev/docs/specs/) | Requirements, design and tasks for a feature, tied to your code | Comes earlier: whether the product makes sense, and what it is |
+| [Kiro](https://kiro.dev/docs/specs/) | Requirements, design and tasks for a feature, tied to your code | Starts earlier: does the product make sense, and what is it exactly? |
 | [Claude Design](https://claude.com/design) | Polished prototypes from a description | Brings the product questions, the market and the edge cases. The looks are simpler |
 
 ## Install
 
-You need [Claude Code](https://claude.com/claude-code) and Python 3. There is nothing else to install.
+You need [Claude Code](https://claude.com/claude-code), git and Python 3, on macOS or Linux. There is nothing else to install.
 
 ```
 git clone https://github.com/masalopezjorge/proto-kit.git
 mkdir -p ~/.claude/skills
-ln -s "$(pwd)/proto-kit/skill" ~/.claude/skills/proto-kit
+ln -sfn "$(pwd)/proto-kit/skill" ~/.claude/skills/proto-kit
 ```
 
 Then, in Claude Code:
@@ -103,6 +103,10 @@ Then, in Claude Code:
 ```
 
 It speaks your language, and writes the files in it too.
+
+### With Codex
+
+I built and used it in Claude Code. The skill is plain Markdown in the open [Agent Skills](https://agentskills.io) format, which [Codex and the ChatGPT desktop app also read](https://learn.chatgpt.com/docs/build-skills). To try it there, link the same folder to `~/.agents/skills/proto-kit` and start it with `$proto-kit` in Codex or `@proto-kit` in the app. I have not tested it yet, so tell me how it goes.
 
 ## What you get
 
@@ -138,11 +142,11 @@ It is for new products and throwaway prototypes. It does not add features to an 
 
 ## Credits
 
-I built it with Claude Code. The question catalog comes from my own work in product, looking for the middle point between product and technology.
+I built it with Claude Code. The question catalog comes from my own work in product, looking for the middle ground between product and technology.
 
 - The six criteria of the verdict are adapted from spec-kit's `assess` extension. The format of the spec is spec-kit's.
 - The "when X happens, the system does Y" lines are EARS, the format Kiro uses.
-- The screens use [Basecoat UI](https://basecoatui.com), included under its [MIT license](skill/prototype/vendor/basecoat-LICENSE.md). The diagram uses [Mermaid](https://mermaid.js.org).
+- The screens use [Basecoat UI](https://basecoatui.com), included under its [MIT license](skill/prototype/vendor/basecoat-LICENSE.md). Their icons are [Lucide](skill/prototype/vendor/lucide-LICENSE.txt). The diagram uses [Mermaid](https://mermaid.js.org).
 
 ## License
 

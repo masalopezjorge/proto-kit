@@ -99,4 +99,4 @@ No decorative animation: the prototype is there to test the flow.
 
 ## States
 
-One `<div data-state="normal" data-label="Normal">` per state inside the screen. `app.js` draws the switcher when there are two or more. `#result/empty` opens a screen in a state.
+One `<div data-state="normal" data-label="Normal">` per state inside the screen, all of them with a label and the normal one first. Everything else in the screen shows in every state. `app.js` draws the switcher when there are two or more. `#result/empty` opens a screen in a state.

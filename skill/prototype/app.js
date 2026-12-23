@@ -8,12 +8,12 @@
   document.body.append(switcher);
 
   function show() {
-    const [id, wanted] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const [id, wanted] = location.hash.slice(1).split('/');
     const screen = screens.find(s => s.id === id) || screens[0];
     if (!screen) return;
     screens.forEach(s => { s.hidden = s !== screen; });
 
-    const states = [...screen.querySelectorAll('[data-state]')];
+    const states = [...screen.querySelectorAll('[data-state][data-label]')];
     const active = states.find(s => s.dataset.state === wanted) || states[0];
     states.forEach(s => { s.hidden = s !== active; });
     switcher.hidden = states.length < 2;

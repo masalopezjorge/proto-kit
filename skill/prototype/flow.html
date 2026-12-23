@@ -26,6 +26,7 @@
   <main class="screen stack">
     <header class="row between"><h1 class="title">Flow</h1><a class="btn" data-variant="outline" data-size="sm" href="index.html">Open the prototype</a></header>
     <div class="alert" id="offline" hidden><h2>The diagram could not be drawn</h2><section>It needs an internet connection. The steps are also in flows.md.</section></div>
+    <div class="alert" id="broken" hidden><h2>The diagram could not be drawn</h2><section>There is a mistake in its text. Ask Claude to check it.</section></div>
 
     <!-- Shape and color say the same thing, so it also reads without color. Translate the words, keep the classes. -->
     <ul class="key" aria-label="What each shape means">
@@ -42,8 +43,8 @@
 flowchart TD
   s1("1. The person does something"):::person --> s2["2. The product answers"]:::product
   s2 --> s3{"3. Is it what they needed?"}:::decision
-  s3 -->|Yes| s4(["4. They get the result"]):::result
-  s3 -->|No| s1
+  s3 -->|"Yes"| s4(["4. They get the result"]):::result
+  s3 -->|"No"| s1
   classDef person fill:#DCEBFF,stroke:#2563EB,color:#172554
   classDef product fill:#EDE4FF,stroke:#7C3AED,color:#2E1065
   classDef decision fill:#FFF0C2,stroke:#D97706,color:#451A03
@@ -58,7 +59,7 @@ flowchart TD
         await mermaid.run();
       } catch (error) {
         console.error(error);
-        document.getElementById('offline').hidden = false;
+        document.getElementById(window.mermaid ? 'broken' : 'offline').hidden = false;
       }
     });
   </script>

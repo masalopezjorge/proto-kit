@@ -105,7 +105,10 @@ def main():
     root = os.path.abspath(args[0])
     if not os.path.isfile(os.path.join(root, "index.html")):
         sys.exit(f"No index.html in {root}")
-    first = int(args[1]) if len(args) == 2 else 4170
+    port = args[1] if len(args) == 2 else "4170"
+    if not port.isdigit() or not 1024 <= int(port) <= 65000:
+        sys.exit("The port has to be a number between 1024 and 65000")
+    first = int(port)
     if "--background" in sys.argv:
         return start_in_background(root, first)
 
@@ -120,7 +123,7 @@ def main():
             continue
     else:
         sys.exit(f"No free port from {first} to {first + 19}")
-    print(f"http://localhost:{port}/", flush=True)
+    print(f"http://127.0.0.1:{port}/", flush=True)  # not localhost: it can lead to another server on IPv6
     threading.Thread(target=stop_when_idle, args=(server,), daemon=True).start()
     try:
         server.serve_forever()

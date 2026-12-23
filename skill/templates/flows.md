@@ -9,8 +9,8 @@
 flowchart TD
   s1("1. The person does something"):::person --> s2["2. The product answers"]:::product
   s2 --> s3{"3. Is it what they needed?"}:::decision
-  s3 -->|Yes| s4(["4. They get the result"]):::result
-  s3 -->|No| s1
+  s3 -->|"Yes"| s4(["4. They get the result"]):::result
+  s3 -->|"No"| s1
   classDef person fill:#DCEBFF,stroke:#2563EB,color:#172554
   classDef product fill:#EDE4FF,stroke:#7C3AED,color:#2E1065
   classDef decision fill:#FFF0C2,stroke:#D97706,color:#451A03

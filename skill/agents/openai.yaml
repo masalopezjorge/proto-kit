@@ -1,0 +1,7 @@
+# Only for Codex and the ChatGPT desktop app. Same as disable-model-invocation in SKILL.md: the kit starts when you ask for it.
+interface:
+  display_name: "proto-kit"
+  short_description: "From a product idea to a clickable prototype"
+
+policy:
+  allow_implicit_invocation: false
