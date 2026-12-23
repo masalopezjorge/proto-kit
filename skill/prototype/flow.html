@@ -7,9 +7,17 @@
   <link rel="stylesheet" href="vendor/basecoat.min.css">
   <link rel="stylesheet" href="layout.css">
   <style>
-    pre.mermaid { visibility: hidden; text-align: center; overflow-x: auto; }
+    pre.mermaid { /* same font Mermaid measures with, or the text overflows */ font-family: system-ui, sans-serif; line-height: 1.5; visibility: hidden; text-align: center; overflow-x: auto; }
     pre.mermaid[data-processed] { visibility: visible; }
     pre.mermaid svg { margin: 0 auto; }
+    .key { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .875rem; }
+    .key li { display: flex; align-items: center; gap: .5rem; }
+    .key i { width: 1.5rem; height: 1rem; border: 1.5px solid; }
+    .key .k-person { background: #DCEBFF; border-color: #2563EB; border-radius: .3rem; }
+    .key .k-product { background: #EDE4FF; border-color: #7C3AED; }
+    .key .k-decision { background: #FFF0C2; border-color: #D97706; width: .9rem; height: .9rem; margin: 0 .3rem; transform: rotate(45deg); }
+    .key .k-result { background: #D6F5E3; border-color: #15803D; border-radius: 1rem; }
+    .key .k-connection { background: #F4F4F5; border-color: #71717A; border-style: dashed; }
   </style>
   <!-- The only file of the prototype that needs the network. -->
   <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous" defer></script>
@@ -19,20 +27,34 @@
     <header class="row between"><h1 class="title">Flow</h1><a class="btn" data-variant="outline" data-size="sm" href="index.html">Open the prototype</a></header>
     <div class="alert" id="offline" hidden><h2>The diagram could not be drawn</h2><section>It needs an internet connection. The steps are also in flows.md.</section></div>
 
-    <!-- Same diagram as in flows.md. Steps are boxes, yes or no points are diamonds.
-         Connections (level 5) use :::connection and a dotted line to the step that needs them. -->
+    <!-- Shape and color say the same thing, so it also reads without color. Translate the words, keep the classes. -->
+    <ul class="key" aria-label="What each shape means">
+      <li><i class="k-person"></i>The person acts</li>
+      <li><i class="k-product"></i>The product acts</li>
+      <li><i class="k-decision"></i>Yes or no</li>
+      <li><i class="k-result"></i>Result</li>
+      <!-- Level 5 only: <li><i class="k-connection"></i>Connection, simulated</li> -->
+    </ul>
+
+    <!-- Same diagram as in flows.md. Every node carries its class: ("person"), ["product"], {"decision"}, (["result"]).
+         Connections (level 5) are ["..."]:::connection with a dotted line to the step that needs them: c1 -.- s2 -->
     <pre class="mermaid">
 flowchart TD
-  first["First step"] --> ask{"Yes or no?"}
-  ask -->|Yes| last["Last step"]
-  ask -->|No| first
-  classDef connection stroke-dasharray: 5 4,fill:#fafafa,stroke:#a1a1aa,color:#52525b
+  s1("1. The person does something"):::person --> s2["2. The product answers"]:::product
+  s2 --> s3{"3. Is it what they needed?"}:::decision
+  s3 -->|Yes| s4(["4. They get the result"]):::result
+  s3 -->|No| s1
+  classDef person fill:#DCEBFF,stroke:#2563EB,color:#172554
+  classDef product fill:#EDE4FF,stroke:#7C3AED,color:#2E1065
+  classDef decision fill:#FFF0C2,stroke:#D97706,color:#451A03
+  classDef result fill:#D6F5E3,stroke:#15803D,color:#052E16
+  classDef connection fill:#F4F4F5,stroke:#71717A,color:#3F3F46,stroke-dasharray:5 4
     </pre>
   </main>
   <script>
     addEventListener('load', async () => {
       try {
-        mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+        mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { fontFamily: 'system-ui, sans-serif', fontSize: '16px', lineColor: '#71717A', edgeLabelBackground: '#ffffff' } });
         await mermaid.run();
       } catch (error) {
         console.error(error);

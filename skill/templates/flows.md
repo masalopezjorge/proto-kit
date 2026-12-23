@@ -1,11 +1,21 @@
 # Flows: [Product name]
 
 <!-- The diagram lives here and in prototype/flow.html. Always change both.
-     Step numbers are permanent: spec.md points to them. A new step takes the next free number, a removed one is not reused. -->
+     Step numbers are permanent: spec.md points to them. A new step takes the next free number, a removed one is not reused.
+     Every node carries its class, which gives it its color: person (what the user does), product (what the product does),
+     decision, result, connection (level 5). -->
 
 ```mermaid
 flowchart TD
-  s1["1. First step"] --> s2{"2. Yes or no?"}
+  s1("1. The person does something"):::person --> s2["2. The product answers"]:::product
+  s2 --> s3{"3. Is it what they needed?"}:::decision
+  s3 -->|Yes| s4(["4. They get the result"]):::result
+  s3 -->|No| s1
+  classDef person fill:#DCEBFF,stroke:#2563EB,color:#172554
+  classDef product fill:#EDE4FF,stroke:#7C3AED,color:#2E1065
+  classDef decision fill:#FFF0C2,stroke:#D97706,color:#451A03
+  classDef result fill:#D6F5E3,stroke:#15803D,color:#052E16
+  classDef connection fill:#F4F4F5,stroke:#71717A,color:#3F3F46,stroke-dasharray:5 4
 ```
 
 ## Main flow

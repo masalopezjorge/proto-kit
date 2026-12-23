@@ -10,7 +10,7 @@ spec-kit and the method in the "AI-native SDLC playbook" article take an idea to
 
 BMAD, Superpowers and GSD ask guided questions before coding, but they ask them about text. Claude Design builds prototypes, and edge cases only show up if you remember to ask for them.
 
-No tool asks you about the prototype while you use it. So the doubts about what each screen should do come up late, once there is production code.
+When this was written, none of them asked you about the prototype while you used it. (December 2026: Superpowers now shows mockups when a question is visual. The README has the current comparison.) So the doubts about what each screen should do come up late, once there is production code.
 
 ## Proposed outcome
 
@@ -50,4 +50,4 @@ It works if a real product idea goes through the kit end to end, and the per-ste
 
 ## Open questions
 
-1. Categories and questions for each level. Idea, main flow, and features and variants are closed (see `categories.md`). Edge cases and connections are still open. The author defines them.
+1. Categories and questions for each level. Closed on 2026-12-22: the five levels are in `categories.md`, defined by the author.

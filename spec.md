@@ -1,6 +1,6 @@
 # Spec: proto-kit
 
-Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test (one question per message, server, tablet and phone); levels 3 to 5 on hold, see `NOTES.md`. Amended again the same day (requirement 14). Builds on `intent.md` and `categories.md`.
+Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test (one question per message, server, tablet and phone). Amended again the same day: requirement 14, levels 3 to 5 in `SKILL.md`, and a flow diagram with colors and a legend. Builds on `intent.md` and `categories.md`.
 
 ## What the user does
 
