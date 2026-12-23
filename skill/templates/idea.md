@@ -26,6 +26,7 @@ Look: [computer, tablet or phone, brand color, reference product, what to avoid.
 - **Why not before, or why now.** [...]
 - **The person.** [Can pay, comfortable with technology, how much to learn, who pays]
 - **Cost of switching.** [...]
+- **Key screen.** [How the closest competitor solves it, link, and what the user wants to keep or do differently. "Could not be seen" if it is not public. Leave the line out if there is no prototype or no competitor]
 
 Knowing this, the user decided: [go on | stop, and why].
 

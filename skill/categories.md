@@ -1,6 +1,6 @@
 # Question catalog
 
-Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections closed on 2026-12-22. All five levels are closed.
+Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections closed on 2026-12-22. All five levels are closed. Main flow amended on 2026-12-23: the competitor's key screen.
 
 ## Level 1: idea
 
@@ -50,6 +50,18 @@ The result is go on, clarify first, or drop. One hard rule, taken from `assess`:
 ## Level 2: main flow
 
 The main flow is one happy path, with no improvising. Everything else is set aside. It is closed when it can be told at the first try.
+
+### Before the screens: the closest competitor's key screen
+
+The key screen is the one where the person gets what they came for. In a tutor that marks exams, it is the marked answer. Before building, the kit looks at how the closest competitor from the market check solves that screen, and says it in three lines, with a link:
+
+1. What it shows.
+2. What it lets you do there.
+3. What our flow does not have yet.
+
+Then it asks one question: what do you want to keep, and what do you want to do differently?
+
+It uses only what is public: product pages, help pages, store screenshots, videos. It does not sign up or log in. If the screen cannot be seen, it says so and asks the user if they know it. It never guesses. It is a reference, not a design to copy. With no competitor, it is skipped.
 
 ### A. On every screen, the kit speaks first
 

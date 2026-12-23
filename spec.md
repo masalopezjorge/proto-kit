@@ -1,6 +1,6 @@
 # Spec: proto-kit
 
-Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test (one question per message, server, tablet and phone); levels 3 to 5 on hold, see `NOTES.md`. Builds on `intent.md` and `categories.md`.
+Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test (one question per message, server, tablet and phone); levels 3 to 5 on hold, see `NOTES.md`. Amended again the same day (requirement 14). Builds on `intent.md` and `categories.md`.
 
 ## What the user does
 
@@ -24,6 +24,7 @@ Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test
 11. In the walkthrough, the kit names the screen to look at, says why it exists in one line, and asks "what did you expect here?" and then, in another message, the one question for that type of step. An OK becomes an EARS line in `spec.md`. A change is applied to the HTML before the next screen.
 12. Answers that belong to "for the team" or "for later" are written down at once and the walkthrough moves on.
 13. The close rates the six criteria with evidence from the walkthrough. Without at least sufficient evidence, the verdict is never "go on".
+14. Before building the screens, the kit looks at how the closest competitor solves the key screen, from public pages only, and asks what to keep and what to do differently. If it cannot see the screen, it says so.
 
 ## What it writes
 

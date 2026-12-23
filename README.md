@@ -11,9 +11,10 @@ It is the step before [spec-kit](https://github.com/github/spec-kit). You bring 
 1. **The idea.** Seven short questions: the problem, who has it, how they solve it today, what goes in and what comes out.
 2. **A quick market check.** Who already does this, with a link for each claim. It is a warning, not a gate.
 3. **The flow.** A diagram of boxes and arrows. You say OK, or what you want instead.
-4. **The prototype.** Static HTML with made-up data, for a computer, a tablet or a phone. The browser reloads on its own after each change.
-5. **The walkthrough.** One screen at a time. An OK becomes a line in the spec. A change is made before you go on, and is noted with your words.
-6. **The verdict.** Six criteria, rated with what came up in the session. Without enough evidence, it never says "go on".
+4. **The key screen.** Before building, a look at how the closest competitor solves the screen that matters most. You say what to keep and what to do differently.
+5. **The prototype.** Static HTML with made-up data, for a computer, a tablet or a phone. The browser reloads on its own after each change.
+6. **The walkthrough.** One screen at a time. An OK becomes a line in the spec. A change is made before you go on, and is noted with your words.
+7. **The verdict.** Six criteria, rated with what came up in the session. Without enough evidence, it never says "go on".
 
 You can also stop after the market check, with no prototype, to sort through several ideas.
 
@@ -22,7 +23,7 @@ You can also stop after the market check, with no prototype, to sort through sev
 You need [Claude Code](https://claude.com/claude-code) and Python 3. There is nothing else to install.
 
 ```
-git clone <this repository>
+git clone https://github.com/masalopezjorge/proto-kit.git
 mkdir -p ~/.claude/skills
 ln -s "$(pwd)/proto-kit/skill" ~/.claude/skills/proto-kit
 ```
