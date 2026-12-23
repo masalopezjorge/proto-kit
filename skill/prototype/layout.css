@@ -19,6 +19,23 @@
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .topbar { display: flex; gap: .5rem; align-items: center; min-height: 3.5rem; padding: .5rem 1.5rem; border-bottom: 1px solid var(--border); }
 
+/* Tablet and phone: <body data-device="tablet"> or "phone", with .appbar instead of the sidebar. See basecoat.md. */
+.appbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: .5rem 1.5rem; border-bottom: 1px solid var(--border); }
+[data-device] :is(.btn, .input, .select) { min-height: 2.75rem; } /* a finger, not a mouse */
+[data-device] .btn[data-size^="icon"] { min-width: 2.75rem; }
+[data-device="phone"] { max-width: 27rem; min-height: 100dvh; margin: 0 auto; border-inline: 1px solid var(--border); }
+[data-device="phone"] .screen { padding-inline: 1rem; }
+[data-device="phone"] :is(.cols-2, .cols-3) { grid-template-columns: minmax(0, 1fr); }
+[data-device="phone"] .main-action { width: 100%; }
+
+/* A panel always open on the right, such as a chat. It goes under the content on a narrow screen. */
+.with-panel { display: grid; grid-template-columns: minmax(0, 1fr); }
+.side-panel { align-content: start; border-top: 1px solid var(--border); padding: 1rem; }
+@media (min-width: 768px) {
+  body:not([data-device="phone"]) .with-panel { grid-template-columns: minmax(0, 1fr) 20rem; }
+  body:not([data-device="phone"]) .side-panel { position: sticky; top: 0; height: 100dvh; overflow-y: auto; border-top: 0; border-left: 1px solid var(--border); }
+}
+
 /* The one main action of a screen: a bigger target, full width on a phone. */
 .main-action { min-height: 2.75rem; padding-inline: 1.5rem; }
 @media (max-width: 767px) { .main-action { width: 100%; } }
@@ -30,5 +47,6 @@
 
 /* State switcher. Belongs to the prototype, not to the product, so it looks different. */
 .switcher { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; gap: .25rem; padding: .25rem; border-radius: .5rem; background: #18181b; font-size: .75rem; }
+body:has(.side-panel) .switcher { right: auto; left: 1rem; } /* the panel's text box is on the right */
 .switcher button { padding: .375rem .625rem; border-radius: .375rem; color: #d4d4d8; cursor: pointer; }
 .switcher button[aria-pressed="true"] { background: #fafafa; color: #18181b; }

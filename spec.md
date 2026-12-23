@@ -1,6 +1,6 @@
 # Spec: proto-kit
 
-Date: 2026-12-22. Status: approved. Builds on `intent.md` and `categories.md`.
+Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test (one question per message, server, tablet and phone); levels 3 to 5 on hold, see `NOTES.md`. Builds on `intent.md` and `categories.md`.
 
 ## What the user does
 
@@ -20,8 +20,8 @@ Date: 2026-12-22. Status: approved. Builds on `intent.md` and `categories.md`.
 7. The prototype is static HTML that works with a double click: `prototype/index.html`, one section per screen, navigation by hash (`#upload`, `#result`), Basecoat UI copied into `prototype/vendor/`, fake data inline. No build step, no framework.
 8. Screens with accepted edge cases carry a state switcher (normal, empty, loading, error, limit). A simulated agent answers from a list of answers written in advance.
 9. `prototype/flow.html` shows the diagram. It is the only page that needs the network, for Mermaid.
-10. While building, `serve.py` (Python standard library, no installs) serves `prototype/` on localhost and reloads the open page when a file changes. The reload code is added by the server, so the delivered HTML stays clean.
-11. In the walkthrough, the kit names the screen to look at, says why it exists in one line, and asks "what did you expect here?" plus the one question for that type of step. An OK becomes an EARS line in `spec.md`. A change is applied to the HTML before the next screen.
+10. While building, `serve.py` (Python standard library, no installs) serves `prototype/` on localhost and reloads the open page when a file changes. It runs as its own process and stops after three hours with no page open. The reload code is added by the server, so the delivered HTML stays clean.
+11. In the walkthrough, the kit names the screen to look at, says why it exists in one line, and asks "what did you expect here?" and then, in another message, the one question for that type of step. An OK becomes an EARS line in `spec.md`. A change is applied to the HTML before the next screen.
 12. Answers that belong to "for the team" or "for later" are written down at once and the walkthrough moves on.
 13. The close rates the six criteria with evidence from the walkthrough. Without at least sufficient evidence, the verdict is never "go on".
 

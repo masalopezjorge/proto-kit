@@ -1,9 +1,10 @@
 # Basecoat 1.3.0 cheat sheet
 
-Read this before writing any screen. Two mistakes come out by default when writing from memory:
+Read this before writing any screen. Three mistakes come out by default when writing from memory:
 
 1. **Variants are attributes, not classes.** `btn-outline`, `badge-secondary` and `alert-destructive` are the pre-1.0 names and have no style here.
 2. **There are no Tailwind utilities.** `flex`, `grid`, `gap-4`, `p-6`, `w-full`, `text-sm` do nothing. Use `layout.css`: `stack`, `stack-sm`, `row`, `between`, `end`, `cols-2`, `cols-3`, `title`, `figure`, `muted`, `num`, `main-action`. For anything else, write a rule in `layout.css` or an inline style with the theme variables (`--primary`, `--muted-foreground`, `--border`).
+3. **A class of your own can be a Basecoat component.** A sheet of paper called `sheet` is invisible: Basecoat's `sheet` is a panel that starts hidden. The same goes for `drawer`, `dialog`, `alert-dialog` and `command-dialog`. Other names do not hide the content but restyle it: `item`, `message`, `marker`, `label`, `command`, `chart`, `trace`, `popover`, `toast`, `attachment`. Before naming a class, check that `grep -c '\.name\b' vendor/basecoat.min.css` gives 0, or name it after the product: `exam-page`.
 
 ## Variants
 
@@ -60,9 +61,29 @@ Read this before writing any screen. Two mistakes come out by default when writi
 <div class="message" data-align="end"><div><div class="bubble"><div>User</div></div></div></div>
 ```
 
-The menu (`sidebar`, `scrollbar`, `topbar`, `menu-button`) is already in the shell: only change its links. For rounder corners, set `--radius` next to `--primary` in `index.html`.
+The menu (`sidebar`, `scrollbar`, `topbar`, `menu-button`) is already in the shell: only change its links. That shell is for a computer. For a tablet or a phone, see "Device". For rounder corners, set `--radius` next to `--primary` in `index.html`.
 
 Open a dialog with `document.getElementById('dlg').showModal()`. Dark mode is `<html class="dark">`.
+
+## Device
+
+The shell is a web page with a side menu. If the product is used on a tablet or a phone, change it before writing the first screen:
+
+1. `<body data-device="tablet">` or `<body data-device="phone">`. Buttons and fields grow to finger size, and the phone shows as a narrow column on a computer.
+2. Delete the whole `<aside class="sidebar">` and the `<div class="topbar menu-button">`. Put this before `<main>`:
+
+```html
+<header class="appbar"><strong>Product name</strong><span class="muted">What matters during the task: time left, step 2 of 5</span></header>
+```
+
+A chat or any other panel that stays open goes next to `<main>`, on any device. The state switcher moves to the left on its own:
+
+```html
+<div class="with-panel">
+  <main>screens</main>
+  <aside class="side-panel stack-sm" aria-label="Tutor">chat</aside>
+</div>
+```
 
 ## Five UX rules
 

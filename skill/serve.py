@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Serve a prototype folder on localhost and reload the open page when a file changes.
 
-Usage: python3 serve.py <prototype folder> [port]
+Usage: python3 serve.py <prototype folder> [port] [--background]
 
 The reload script is added to the HTML as it is served. Files on disk are never touched.
+With --background it prints the address and the process id, and keeps running on its own.
+It stops by itself after three hours with no page open.
 """
 import http.server
 import os
+import subprocess
 import sys
+import threading
+import time
+
+IDLE_LIMIT = 3 * 60 * 60  # seconds
 
 SNIPPET = b"""<script>
 (() => {
@@ -39,7 +46,10 @@ def version(root):
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    last_request = time.monotonic()
+
     def do_GET(self):
+        Handler.last_request = time.monotonic()  # an open page asks twice a second
         if self.path == "/__version":
             return self.reply(version(self.directory).encode(), "text/plain")
         path = self.translate_path(self.path)
@@ -68,13 +78,36 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def stop_when_idle(server):
+    while time.monotonic() - Handler.last_request < IDLE_LIMIT:
+        time.sleep(min(60, IDLE_LIMIT))
+    server.shutdown()
+
+
+def start_in_background(root, port):
+    """Run this same script as a separate process, so it outlives the one that started it."""
+    child = subprocess.Popen(
+        [sys.executable, os.path.abspath(__file__), root, str(port)],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        start_new_session=True, text=True,
+    )
+    address = child.stdout.readline().strip()
+    if not address:
+        sys.exit(f"The server did not start. Run it without --background to see why: {root}")
+    print(address)
+    print(f"Process id: {child.pid}")
+
+
 def main():
-    if len(sys.argv) not in (2, 3):
+    args = [arg for arg in sys.argv[1:] if arg != "--background"]
+    if len(args) not in (1, 2):
         sys.exit(__doc__)
-    root = os.path.abspath(sys.argv[1])
+    root = os.path.abspath(args[0])
     if not os.path.isfile(os.path.join(root, "index.html")):
         sys.exit(f"No index.html in {root}")
-    first = int(sys.argv[2]) if len(sys.argv) == 3 else 4170
+    first = int(args[1]) if len(args) == 2 else 4170
+    if "--background" in sys.argv:
+        return start_in_background(root, first)
 
     def handler(*args):
         return Handler(*args, directory=root)
@@ -88,6 +121,7 @@ def main():
     else:
         sys.exit(f"No free port from {first} to {first + 19}")
     print(f"http://localhost:{port}/", flush=True)
+    threading.Thread(target=stop_when_idle, args=(server,), daemon=True).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
