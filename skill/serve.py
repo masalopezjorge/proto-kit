@@ -5,7 +5,7 @@ Usage: python3 serve.py <prototype folder> [port] [--background]
 
 The reload script is added to the HTML as it is served. Files on disk are never touched.
 With --background it prints the address and the process id, and keeps running on its own.
-It stops by itself after three hours with no page open.
+It stops by itself after three days with no page open.
 """
 import http.server
 import os
@@ -14,7 +14,7 @@ import sys
 import threading
 import time
 
-IDLE_LIMIT = 3 * 60 * 60  # seconds
+IDLE_LIMIT = 3 * 24 * 60 * 60  # seconds: long enough to come back after a weekend
 
 SNIPPET = b"""<script>
 (() => {

@@ -115,7 +115,7 @@ A folder for each idea, with its own git history:
 | File | What is in it |
 |---|---|
 | `idea.md` | Your answers, the market check and the verdict |
-| `flows.md` | The diagram and its steps |
+| `flows.md` | A diagram for each flow, and its steps |
 | `spec.md` | The requirements, in spec-kit format, each one tied to a step |
 | `decisions.md` | What you changed in the walkthrough, and why |
 | `for-the-team.md` | Technical limits, connections, and features by version |
@@ -136,7 +136,9 @@ A folder for each idea, with its own git history:
 
 ## Status
 
-All five levels are in the skill. The idea and the main flow have been through a full session. Features, edge cases and connections are new, and feedback on them is welcome.
+All five levels have been through a full session with a real idea, Method Marks. It ended in "clarify first": the prototype holds together, but nobody has yet checked that an AI can mark real handwriting well enough.
+
+That session also showed seven things to fix in the kit. They are fixed and tested one by one, but not yet in another full session. The skill has not been tested in Codex. Feedback is welcome.
 
 It is for new products and throwaway prototypes. It does not add features to an existing product, and the prototype is not code to build on.
 

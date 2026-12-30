@@ -16,7 +16,7 @@
 
 | Feature | Which pain it answers | Value | Effort (estimate) | Version |
 |---|---|---|---|---|
-| | | | [high, medium, low, and why] | [MVP, V2, V3] |
+| | | | [high, medium, low, and why] | [MVP, V2, V3, or "MVP, not in the prototype"] |
 
 **Probably another product.** [Features for a different person, or "Nothing came up"]
 

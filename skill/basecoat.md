@@ -3,7 +3,7 @@
 Read this before writing any screen. Three mistakes come out by default when writing from memory:
 
 1. **Variants are attributes, not classes.** `btn-outline`, `badge-secondary` and `alert-destructive` are the pre-1.0 names and have no style here.
-2. **There are no Tailwind utilities.** `flex`, `grid`, `gap-4`, `p-6`, `w-full`, `text-sm` do nothing. Use `layout.css`: `stack`, `stack-sm`, `row`, `between`, `end`, `cols-2`, `cols-3`, `title`, `figure`, `muted`, `num`, `main-action`. For anything else, write a rule in `layout.css` or an inline style with the theme variables (`--primary`, `--muted-foreground`, `--border`).
+2. **There are no Tailwind utilities.** `flex`, `grid`, `gap-4`, `p-6`, `w-full`, `text-sm` do nothing. Use `layout.css`: `stack`, `stack-sm`, `row`, `between`, `end`, `cols-2`, `cols-3`, `title`, `figure`, `muted`, `num`, `main-action`, `actions`. For anything else, write a rule in `layout.css` or an inline style with the theme variables (`--primary`, `--muted-foreground`, `--border`).
 3. **A class of your own can be a Basecoat component.** A sheet of paper called `sheet` is invisible: Basecoat's `sheet` is a panel that starts hidden. The same goes for `drawer`, `dialog`, `alert-dialog` and `command-dialog`. Other names do not hide the content but restyle it: `item`, `message`, `marker`, `label`, `command`, `chart`, `trace`, `popover`, `toast`, `attachment`. Before naming a class, check that `grep -c '\.name\b' vendor/basecoat.min.css` gives 0, or name it after the product: `exam-page`.
 
 ## Variants
@@ -89,7 +89,12 @@ A chat or any other panel that stays open goes next to `<main>`, on any device. 
 
 They apply to every screen. If the user asks for something else, the user wins.
 
-1. **One main action per screen.** Only one `btn` with the default variant, the rest `outline` or `ghost`. It carries the class `main-action` (taller, and full width on a phone) and sits right after what the user has just read or filled in, not in a far corner.
+1. **One main action per screen.** Only one `btn` with the default variant, the rest `outline` or `ghost`. It carries the class `main-action` (taller, and full width on a phone) and sits right after what the user has just read or filled in, not in a far corner. It is always in view: if the page can be longer than the window, put it in a bar at the bottom, as the last thing in its screen or state, with at most one other button:
+
+```html
+<div class="actions"><button class="btn main-action" type="button">Next question</button></div>
+```
+
 2. **Few choices at once.** Around three visible options per decision. If there are more, show the usual ones and put the rest behind "More". Never drop an option the user asked for.
 3. **Every action answers.** If the click stays on the screen, `<button class="btn" type="button" data-done="Saved">Save</button>` changes its text for a moment. If it goes to another screen, that screen says what has just happened.
 4. **No silent waits.** The prototype answers at once. Where the real product will take more than about half a second (an agent, a file, an outside service), add a loading state that says what it is doing.
@@ -100,3 +105,14 @@ No decorative animation: the prototype is there to test the flow.
 ## States
 
 One `<div data-state="normal" data-label="Normal">` per state inside the screen, all of them with a label and the normal one first. Everything else in the screen shows in every state. `app.js` draws the switcher when there are two or more. `#result/empty` opens a screen in a state.
+
+When the layout stays and only some data changes, do not write empty blocks. List the states on the screen, `name: Label` separated by `|`, and say in which ones each piece shows. What has no `data-in` shows in all of them:
+
+```html
+<section class="screen stack" id="summary" data-states="normal: Normal | over: Over 2 hours | blank: Mostly blank">
+  <p class="figure"><span data-in="normal over">61 of 80</span><span data-in="blank">9 of 80</span></p>
+  <p data-in="over">You went 12 minutes over.</p>
+</section>
+```
+
+Use one way or the other on a screen. `data-in` also works inside a screen with blocks.

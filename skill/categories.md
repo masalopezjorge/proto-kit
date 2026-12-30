@@ -1,6 +1,6 @@
 # Question catalog
 
-Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections closed on 2026-12-22. All five levels are closed. Main flow amended on 2026-12-23: the competitor's key screen.
+Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections closed on 2026-12-22. All five levels are closed. Main flow amended on 2026-12-23: the competitor's key screen. Edge cases and connections amended on 2026-12-30, after the first full session: the kit proposes the answers, and late features get a version.
 
 ## Level 1: idea
 
@@ -138,11 +138,13 @@ For each candidate the kit says three things:
 
 What lands in MVP goes into the prototype. The rest goes to `for-the-team.md` with its version. The user can move any of them by hand.
 
+A feature can also come up later, in levels 4 and 5. It gets the same three things before that level closes, and the user says whether to build it now or leave it as "MVP, not in the prototype".
+
 The effort is a rough estimate, made with no architecture in sight. It is marked as an estimate, and it is the first thing the team corrects.
 
 ### E. Each feature that goes in repeats the level 2 cycle
 
-The user gives the steps, the diagram grows, the screens are generated and walked through with the same questions. Two more, once per feature:
+The user gives the steps, the feature gets its own diagram, the screens are generated and walked through with the same questions. Two more, once per feature:
 
 1. Where do you enter from, and where do you return when you finish?
 2. Does it change anything on a screen of the main flow?
@@ -176,7 +178,9 @@ Robustness checks go to `for-the-team.md` as QA work for the built product: many
 
 ### A. The kit proposes, the user accepts
 
-For each flow, the kit proposes up to five cases, each with one line of why. They are ordered by how much they would change the definition. The user accepts or rejects each one, and can add their own.
+For each flow, the kit proposes up to five cases, each with one line of why and a proposed answer: what the user of the product would see. They are ordered by how much they would change the definition. They go in one message, and the user answers them together: OK, what they want instead, or out. They can add their own.
+
+Reacting to a proposal is faster than answering from nothing. Nothing is written until the user says OK.
 
 ### B. Four fixed lenses
 
@@ -219,11 +223,11 @@ The kit lists the connections the flows need, with five fixed lenses:
 - The agent, if there is one. Where it gets its information, which tools it uses, which backend algorithms it calls.
 - Generic. Accounts, roles, notifications, settings.
 
-They are drawn as boxes beside the flow diagram from level 1, linked to the step that needs them. The user says OK or adds and removes.
+They are drawn as boxes beside the flow diagrams, linked to the step that needs them. One that serves several flows appears in each. The user says OK or adds and removes.
 
 ### B. Four questions per connection
 
-The kit asks only what the product owner decides:
+The kit asks only what the product owner decides, each question with a proposed answer to accept or change:
 
 1. What data or service is needed, and what for?
 2. How up to date does it have to be?
@@ -245,4 +249,4 @@ A table in `for-the-team.md`, one row per connection: what it is, what the produ
 
 ### E. When to stop
 
-When every connection in the inventory has its row. There is no cap on the number: an inventory is either complete or not useful. The four questions per connection are the brake.
+When every connection in the inventory has its row, and every feature that came up on the way has its version. There is no cap on the number: an inventory is either complete or not useful. The four questions per connection are the brake.

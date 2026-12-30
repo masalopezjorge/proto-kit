@@ -13,17 +13,26 @@
     if (!screen) return;
     screens.forEach(s => { s.hidden = s !== screen; });
 
-    const states = [...screen.querySelectorAll('[data-state][data-label]')];
-    const active = states.find(s => s.dataset.state === wanted) || states[0];
-    states.forEach(s => { s.hidden = s !== active; });
+    // States come from data-states="normal: Normal | over: Over time" on the screen or, without it, from its data-state blocks.
+    const blocks = [...screen.querySelectorAll('[data-state][data-label]')];
+    const states = screen.dataset.states
+      ? screen.dataset.states.split('|').map(part => {
+          const [name, ...label] = part.split(':');
+          return { name: name.trim(), label: label.join(':').trim() };
+        }).filter(s => s.name)
+      : blocks.map(b => ({ name: b.dataset.state, label: b.dataset.label }));
+    const active = states.find(s => s.name === wanted) || states[0];
+    blocks.forEach(b => { b.hidden = b.dataset.state !== active?.name; });
+    // <b data-in="over late">61</b>: shows only in those states.
+    screen.querySelectorAll('[data-in]').forEach(el => { el.hidden = !el.dataset.in.split(/\s+/).includes(active?.name); });
     switcher.hidden = states.length < 2;
     switcher.style.display = switcher.hidden ? 'none' : '';
     switcher.replaceChildren(...states.map(s => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = s.dataset.label || s.dataset.state;
+      b.textContent = s.label || s.name;
       b.setAttribute('aria-pressed', String(s === active));
-      b.onclick = () => { location.hash = `${screen.id}/${s.dataset.state}`; };
+      b.onclick = () => { location.hash = `${screen.id}/${s.name}`; };
       return b;
     }));
 

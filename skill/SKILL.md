@@ -16,18 +16,19 @@ There are five levels: idea, main flow, features and variants, edge cases, conne
 ## Rules for the whole session
 
 - Speak and write in the user's language, files included. Exception: the headings of `spec.md` stay in English.
-- Never answer for the user. If an answer is missing, ask once more. If they do not know, write "Not known" and go on.
+- Never answer for the user. If an answer is missing, ask once more. If they do not know, write "Not known" and go on. In levels 4 and 5 you propose the answers, marked as proposals, and write them only after their OK.
 - When you ask something, end your message there and wait. Do not go on in the same turn.
 - In a walkthrough, one question per message. With two, the second one stays unanswered.
 - Accept short answers. Do not ask again what they already said, not even in other words.
 - Write each answer to its file when you get it, not at the end. Follow the templates in `KIT/templates/` and drop their comments from the result.
 - An answer about technical limits goes to `for-the-team.md`. A feature for another moment goes there too, in the features table, with value, effort and version as "To decide". Say "noted" and go on.
+- From level 3 on, no level closes with a version still "To decide". Before closing, show the new rows with a proposed value, effort and version, as in 3.D, and ask what they would move. If one lands in MVP, ask: build it now, with step 4 of level 3, or leave it as "MVP, not in the prototype"?
 - You are a guide and a judge, not the owner. Say plainly when something does not add up, once and with the reason. Then the user decides, and you build what they decided.
 - Never write inside `KIT`.
 
 ## Start
 
-1. If the current folder, or the one given, has an `idea.md` from this kit, resume: read its files and `git log --oneline`, say in two lines which level is closed and what comes next, and go on from there. Do not repeat closed questions. If the idea already has a verdict, ask if they want to go to the next level, if there is one. After it, do the close again and replace the verdict: the old one stays in the git history.
+1. If the current folder, or the one given, has an `idea.md` from this kit, resume: read its files and `git log --oneline`, say in two lines which level is closed and what comes next, and go on from there. Do not repeat closed questions. If there is a `prototype/`, check the server, start it if it does not answer, and give the address in the same message. If the idea already has a verdict, ask if they want to go to the next level, if there is one. After it, do the close again and replace the verdict: the old one stays in the git history.
 2. Otherwise ask, in one message: a short name for the idea (it names the folder, and the product until there is a better one), how deep to go, and where to save it. Offer: idea only (the questions and the market check, no prototype), up to a level (main flow, features, edge cases or connections), or a number of rounds (one round is one pass through all the screens). Recommend main flow for a first session: they can go deeper after seeing it. Default folder: `~/Documents/GitHub/protos/<name>/`.
 3. If that folder exists and is not empty, say what is in it and ask for another name. Create the folder and run `git init` in it.
 
@@ -63,26 +64,26 @@ When the chosen depth is reached and it is below level 5, ask once: go one level
 1. **Candidates (3.A, 3.B).** Collect them from the features table in `for-the-team.md`, the cases of `idea.md` the main flow left out, and the variants that came up in the walkthrough. Add up to five of your own, from the four lenses, each with one line of why. Mark which ones are yours, and which ones are generic (sign in, settings): if a generic one goes in, it is a screen with a button.
 2. **Same person? (3.C)** If another person would use it, say it is probably another product and put it under "Probably another product". Someone who pays and wants to follow the progress, like a parent, is another person and the same product. The user has the last word.
 3. **Prioritize (3.D).** Show one table: value and which pain it answers, effort with one line of why, and version (MVP, V2, V3). Say that the effort is an estimate. Ask what they would move. Write the result in `for-the-team.md`, over the "To decide" cells.
-4. **Build what is in MVP, one feature at a time (3.E).** Ask for its steps, where you enter from and where you return, and whether it changes a screen of the main flow. If it is an agent, ask the three questions in 3.G first and write `agent.md`, with its "Written answers". Then the level 2 cycle: diagram with an OK, screens, walkthrough, lines in `spec.md` as a new user story. New steps take the next free numbers. Add its section to `flows.md`.
+4. **Build what is in MVP, one feature at a time (3.E).** Ask for its steps, where you enter from and where you return, and whether it changes a screen of the main flow. If it is an agent, ask the three questions in 3.G first and write `agent.md`, with its "Written answers". Then the level 2 cycle: diagram with an OK, screens, walkthrough, lines in `spec.md` as a new user story. New steps take the next free numbers. Each feature has its own diagram: a new section in `flows.md` and another in `flow.html`, under the main flow. In the main flow, only the step that leads to it changes.
 5. **Brakes (3.F).** If they cannot give the steps, offer to leave it on the list or to build a generic version marked as such. At three features, say so once and ask if they go on.
 6. Mark the level as closed and commit: `Close level 3: features`.
 
 ## Level 4: edge cases
 
-1. **Propose (4.A, 4.B).** One flow at a time, up to five cases from the lenses, plus the agent ones if there is an agent. Order them by how much they would change the definition, with one line of why each. A case goes in only if its answer changes a screen or the definition: the rest goes to "To test in the built product" in `for-the-team.md`. Ask which ones they accept, and if they would add any.
-2. **Decide.** For each accepted case, ask what the user of the product should see. One case per message.
-3. **Build (4.C).** If it can be seen on a screen of the prototype, add it as a state of that screen: `<div data-state="empty" data-label="Empty">`. If the screen has no states yet, first wrap its content in `<div data-state="normal" data-label="Normal">`. The normal state always goes first: it is the one that links open. `app.js` draws the switcher. If not, it is only a line in `spec.md`. All accepted cases go under "Edge Cases" as "If X happens, the system does Y", with the step number.
+1. **Propose (4.A, 4.B).** One flow at a time, up to five cases from the lenses, plus the agent ones if there is an agent. Order them by how much they would change the definition, with one line of why each and a proposed answer: what the user of the product would see. A case goes in only if its answer changes a screen or the definition: the rest goes to "To test in the built product" in `for-the-team.md`.
+2. **Decide.** Send the cases of that flow in one numbered message and ask for all of them at once: OK, what they want instead, or out, and if they would add any. Ask again only about the ones they did not answer or that are still unclear. For a case they add, propose the answer too.
+3. **Build (4.C).** If it can be seen on a screen of the prototype, add it as a state of that screen: `<div data-state="empty" data-label="Empty">`. If the screen has no states yet, first wrap its content in `<div data-state="normal" data-label="Normal">`. The normal state always goes first: it is the one that links open. If only some data changes and the layout stays, do not write empty blocks: use `data-states` and `data-in` ("States" in `basecoat.md`). `app.js` draws the switcher. If it cannot be seen, it is only a line in `spec.md`. All accepted cases go under "Edge Cases" as "If X happens, the system does Y", with the step number.
 4. **Agent (4.D).** Check the "Written answers" of `agent.md` against `spec.md` and the frequent questions, if there is a list. Fill in "When it fails", and make each failure visible in a state.
 5. Give the address of each new state and wait for the OK. Changes go to `decisions.md`, as in level 2.
 6. The level closes when the user says enough, or when every proposal has been accepted or rejected. Mark it and commit: `Close level 4: edge cases`.
 
 ## Level 5: connections
 
-1. **Inventory (5.A).** List what would need a backend, with the five lenses. Draw each one in the diagram as `:::connection`, with a dotted line to the step that needs it, and add it to the legend. Ask for an OK, or what to add and remove.
-2. **Four questions (5.B),** one connection per message. What the team decides is not asked: it goes to `for-the-team.md` as an open question.
+1. **Inventory (5.A).** List what would need a backend, with the five lenses. Draw each one as `:::connection`, with a dotted line to the step that needs it, in every diagram that has such a step, always with the same id and text. Add it to the legend. Ask for an OK, or what to add and remove.
+2. **Four questions (5.B),** one connection per message, each question with your proposed answer. They say OK or what they want instead. What the team decides is not asked: it goes to `for-the-team.md` as an open question.
 3. **Prototype (5.C).** On the main flow, the connection is simulated inside its screen with believable data, and its wait is a `loading` state of that screen, added after the normal one if there is none. Generic ones get no screen. For each failure, one line under "Edge Cases" in `spec.md`, with the next `EC` number, that says a connector is needed there, unless level 4 already has it as an edge case.
 4. **Write (5.D).** One row per connection in the table of `for-the-team.md`, with how it was simulated. The owner is "To decide" unless the user named one. If there is an agent, fill in "Sources and tools" in `agent.md`.
-5. The level closes when every connection has its row. Mark it and commit: `Close level 5: connections`.
+5. The level closes when every connection has its row. Features that came up here, such as a payment or a public page, get their version first. Mark it and commit: `Close level 5: connections`.
 
 ## Close
 
@@ -96,4 +97,4 @@ When the chosen depth is reached and it is below level 5, ask once: go one level
 
 `python3 KIT/serve.py <idea folder>/prototype --background`. The command returns at once and the server keeps running on its own, so do not run it as a background task: those have a time limit shorter than a session. It prints the address and the process id. The port can change, so use the one it prints. The browser reloads on its own after each change.
 
-It stops after three hours with no page open. Before you send an address, check that it answers (`curl -sf <address>__version`). If it does not, start it again and give the new address, without asking.
+It stops after three days with no page open. The first time you give an address, add one line: if it stops loading some day, double click on `prototype/index.html`, or ask you to start it again. Before you send an address, check that it answers (`curl -sf <address>__version`). If it does not, start it again and give the new address, without asking.

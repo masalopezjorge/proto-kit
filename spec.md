@@ -1,6 +1,6 @@
 # Spec: proto-kit
 
-Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test (one question per message, server, tablet and phone). Amended again the same day: requirement 14, levels 3 to 5 in `SKILL.md`, and a flow diagram with colors and a legend. Builds on `intent.md` and `categories.md`.
+Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test (one question per message, server, tablet and phone). Amended again the same day: requirement 14, levels 3 to 5 in `SKILL.md`, and a flow diagram with colors and a legend. Amended 2026-12-30 after the first session through all five levels: requirements 4, 6, 8, 9, 10 and 15. Builds on `intent.md` and `categories.md`.
 
 ## What the user does
 
@@ -14,24 +14,25 @@ Date: 2026-12-22. Status: approved. Amended 2026-12-23 after the first real test
 1. When the kit starts, it creates the idea folder in the place the user names (default: `~/Documents/GitHub/protos/<name>/`), runs `git init` there, and writes nothing inside the kit's own folder.
 2. When a level closes, the kit commits the folder with the level's name. The history of the idea is the git log.
 3. When the user stops halfway and later runs `/proto-kit` in the same folder, the kit reads the files, says which level it reached, and continues from there.
-4. The kit follows `categories.md` level by level and does not skip a question the catalog marks as fixed. Limits and brakes (five edge cases per flow, the warning at three features) are as the catalog says.
+4. The kit follows `categories.md` level by level and does not skip a question the catalog marks as fixed. Limits and brakes (five edge cases per flow, the warning at three features) are as the catalog says. In levels 4 and 5 each question comes with a proposed answer, written down only after an OK.
 5. The market check uses web search. Each point is one sentence with a link. Anything without a source is marked as an assumption.
-6. Before the first screen, the kit draws the main flow in Mermaid and waits for OK. Connections (level 5) are added to the same diagram as boxes linked to their step.
+6. Before the first screen, the kit draws the main flow in Mermaid and waits for OK. Each feature gets its own diagram. Connections (level 5) are added as boxes linked to their step, in every diagram that needs them.
 7. The prototype is static HTML that works with a double click: `prototype/index.html`, one section per screen, navigation by hash (`#upload`, `#result`), Basecoat UI copied into `prototype/vendor/`, fake data inline. No build step, no framework.
-8. Screens with accepted edge cases carry a state switcher (normal, empty, loading, error, limit). A simulated agent answers from a list of answers written in advance.
-9. `prototype/flow.html` shows the diagram. It is the only page that needs the network, for Mermaid.
-10. While building, `serve.py` (Python standard library, no installs) serves `prototype/` on localhost and reloads the open page when a file changes. It runs as its own process and stops after three hours with no page open. The reload code is added by the server, so the delivered HTML stays clean.
+8. Screens with accepted edge cases carry a state switcher (normal, empty, loading, error, limit), with one block per state, or marks on the data that changes. A simulated agent answers from a list of answers written in advance.
+9. `prototype/flow.html` shows the diagrams, one section per flow, and does not use the styles of the prototype. It is the only page that needs the network, for Mermaid.
+10. While building, `serve.py` (Python standard library, no installs) serves `prototype/` on localhost and reloads the open page when a file changes. It runs as its own process and stops after three days with no page open. The reload code is added by the server, so the delivered HTML stays clean.
 11. In the walkthrough, the kit names the screen to look at, says why it exists in one line, and asks "what did you expect here?" and then, in another message, the one question for that type of step. An OK becomes an EARS line in `spec.md`. A change is applied to the HTML before the next screen.
 12. Answers that belong to "for the team" or "for later" are written down at once and the walkthrough moves on.
 13. The close rates the six criteria with evidence from the walkthrough. Without at least sufficient evidence, the verdict is never "go on".
 14. Before building the screens, the kit looks at how the closest competitor solves the key screen, from public pages only, and asks what to keep and what to do differently. If it cannot see the screen, it says so.
+15. From level 3 on, a level closes only when every feature on the list has a version. Late ones get a proposal, and the user decides.
 
 ## What it writes
 
 | File | Content | From level |
 |---|---|---|
 | `idea.md` | The seven answers, the market check, the six criteria and the verdict | 1 |
-| `flows.md` | The Mermaid diagram and the steps of each flow | 1 |
+| `flows.md` | A Mermaid diagram and the steps of each flow | 1 |
 | `spec.md` | spec-kit format: user stories by priority, EARS requirements, each pointing to its flow step | 2 |
 | `decisions.md` | Each change asked for in the walkthrough: what was there, what the user wanted, why | 2 |
 | `for-the-team.md` | The flow in three sentences, technical limits, features by version, QA checks, the connections table | 2 |

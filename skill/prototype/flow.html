@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flow: Product name</title>
   <link rel="stylesheet" href="vendor/basecoat.min.css">
-  <link rel="stylesheet" href="layout.css">
+  <!-- Do not link layout.css here: the prototype's own styles can lock the scroll, and this page has to scroll. -->
   <style>
+    main { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); max-width: 64rem; margin: 0 auto; padding: 1.5rem 1.5rem 5rem; }
+    header { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+    h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+    .flow { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+    .flow h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+    .alert[hidden] { display: none; }
     pre.mermaid { /* same font Mermaid measures with, or the text overflows */ font-family: system-ui, sans-serif; line-height: 1.5; visibility: hidden; text-align: center; overflow-x: auto; }
     pre.mermaid[data-processed] { visibility: visible; }
     pre.mermaid svg { margin: 0 auto; }
@@ -23,10 +29,10 @@
   <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous" defer></script>
 </head>
 <body>
-  <main class="screen stack">
-    <header class="row between"><h1 class="title">Flow</h1><a class="btn" data-variant="outline" data-size="sm" href="index.html">Open the prototype</a></header>
+  <main>
+    <header><h1>Flow</h1><a class="btn" data-variant="outline" data-size="sm" href="index.html">Open the prototype</a></header>
     <div class="alert" id="offline" hidden><h2>The diagram could not be drawn</h2><section>It needs an internet connection. The steps are also in flows.md.</section></div>
-    <div class="alert" id="broken" hidden><h2>The diagram could not be drawn</h2><section>There is a mistake in its text. Ask Claude to check it.</section></div>
+    <div class="alert" id="broken" hidden><h2>A diagram could not be drawn</h2><section>There is a mistake in its text. Ask Claude to check it.</section></div>
 
     <!-- Shape and color say the same thing, so it also reads without color. Translate the words, keep the classes. -->
     <ul class="key" aria-label="What each shape means">
@@ -37,8 +43,11 @@
       <!-- Level 5 only: <li><i class="k-connection"></i>Connection, simulated</li> -->
     </ul>
 
-    <!-- Same diagram as in flows.md. Every node carries its class: ("person"), ["product"], {"decision"}, (["result"]).
+    <!-- One section per flow, with the same diagram as in flows.md. For a feature (level 3), copy the whole section
+         below this one: its own heading, its own diagram, and the classDef lines again. Every node carries its class: ("person"), ["product"], {"decision"}, (["result"]).
          Connections (level 5) are ["..."]:::connection with a dotted line to the step that needs them: c1 -.- s2 -->
+    <section class="flow">
+    <h2>Main flow</h2>
     <pre class="mermaid">
 flowchart TD
   s1("1. The person does something"):::person --> s2["2. The product answers"]:::product
@@ -51,6 +60,7 @@ flowchart TD
   classDef result fill:#D6F5E3,stroke:#15803D,color:#052E16
   classDef connection fill:#F4F4F5,stroke:#71717A,color:#3F3F46,stroke-dasharray:5 4
     </pre>
+    </section>
   </main>
   <script>
     addEventListener('load', async () => {

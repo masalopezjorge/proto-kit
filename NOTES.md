@@ -1,10 +1,24 @@
 # Notes
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-30.
 
-## Levels 3 to 5: in the skill, not yet used
+## First session through all five levels
 
-Features and variants, edge cases, and connections went into `SKILL.md` on 2026-12-23, from the closed catalog. They were on hold for part of that day, until a second idea asked for them; the author chose to finish them. An agent with clean context and a made-up user took an idea through all five the same day. They got to the end, and what failed is fixed: states with no normal one, an agent in the main flow with no definition, labels that broke the diagram. No real idea has been through them yet, so the first session that goes past level 2 is also their test. Watch how long it takes, and which proposals the user rejects.
+Method Marks went through levels 3 to 5 between 2026-12-27 and 2026-12-30, and closed with "clarify first". What got in the way, and what changed:
+
+1. The prototype locked the scroll and `flow.html` inherited it. It no longer loads `layout.css`.
+2. The server stopped after three hours and the author had to ask for it. Now it is three days, the skill starts it again on resume, and says what to do if a page does not load.
+3. `flow.html` had room for one diagram. Now there is one section per flow.
+4. Nothing asked for the main button to stay in view on long pages. It is part of the first UX rule, with an `actions` bar.
+5. Level 4 asked for each case with no proposal, one per message. Now each case comes with a proposed answer, and a flow is answered in one message. Level 5 proposes its answers too. It was much faster that way.
+6. When only the data changed between states, the screen needed empty blocks. Now there are `data-states` and `data-in`.
+7. Features that came up in level 5 had no moment to get a version. Now no level from 3 on closes without one.
+
+None of the seven has been through a full session yet.
+
+## How levels 3 to 5 got into the skill
+
+Features and variants, edge cases, and connections went into `SKILL.md` on 2026-12-23, from the closed catalog. They were on hold for part of that day, until a second idea asked for them; the author chose to finish them. An agent with clean context and a made-up user took an idea through all five the same day. They got to the end, and what failed is fixed: states with no normal one, an agent in the main flow with no definition, labels that broke the diagram.
 
 ## Done
 
