@@ -22,7 +22,7 @@
 
 ## Connections
 
-<!-- Level 5. One row per box in the diagram. Everything here is simulated in the prototype. -->
+<!-- Level 5. One row per connection, even if it is in several diagrams. Everything here is simulated in the prototype. -->
 
 | Connection | What the product needs from it | How up to date | Who sees or uses it | Owner | When it is not available | How it was simulated |
 |---|---|---|---|---|---|---|

@@ -5,15 +5,20 @@ Usage: python3 serve.py <prototype folder> [port] [--background]
 
 The reload script is added to the HTML as it is served. Files on disk are never touched.
 With --background it prints the address and the process id, and keeps running on its own.
+If that folder already has a server, it prints that one instead of starting another.
 It stops by itself after three days with no page open.
 """
+import http.client
 import http.server
+import json
 import os
 import subprocess
 import sys
 import threading
 import time
+import zlib
 
+PORTS = 20  # how many to try from the first one
 IDLE_LIMIT = 3 * 24 * 60 * 60  # seconds: long enough to come back after a weekend
 
 SNIPPET = b"""<script>
@@ -22,6 +27,8 @@ SNIPPET = b"""<script>
   setInterval(async () => {
     try {
       const now = await (await fetch('/__version')).text();
+      // The first part is the folder: if another prototype took this port, stay as you are.
+      if (seen !== undefined && now.split(' ')[0] !== seen.split(' ')[0]) return;
       if (seen !== undefined && now !== seen) location.reload();
       seen = now;
     } catch {} // server stopped: keep the page as it is
@@ -42,7 +49,7 @@ def version(root):
             except FileNotFoundError:
                 continue
             files.append((path, info.st_mtime_ns, info.st_size))
-    return str(hash(tuple(sorted(files))))
+    return f"{zlib.crc32(root.encode())} {hash(tuple(sorted(files)))}"
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -52,6 +59,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         Handler.last_request = time.monotonic()  # an open page asks twice a second
         if self.path == "/__version":
             return self.reply(version(self.directory).encode(), "text/plain")
+        if self.path == "/__server":
+            return self.reply(json.dumps({"root": self.directory, "pid": os.getpid()}).encode(), "application/json")
         path = self.translate_path(self.path)
         if os.path.isdir(path):
             path = os.path.join(path, "index.html")
@@ -84,8 +93,28 @@ def stop_when_idle(server):
     server.shutdown()
 
 
+def already_running(root, first):
+    """The address and process id of the server this folder already has, if any."""
+    for port in range(first, first + PORTS):
+        connection = http.client.HTTPConnection("127.0.0.1", port, timeout=1)
+        try:
+            connection.request("GET", "/__server")
+            server = json.loads(connection.getresponse().read())
+            if server["root"] == root:
+                return f"http://127.0.0.1:{port}/", server["pid"]
+        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError):
+            continue  # free, or something else is there
+        finally:
+            connection.close()
+
+
 def start_in_background(root, port):
     """Run this same script as a separate process, so it outlives the one that started it."""
+    running = already_running(root, port)
+    if running:
+        print(running[0])
+        print(f"Process id: {running[1]}")
+        return
     child = subprocess.Popen(
         [sys.executable, os.path.abspath(__file__), root, str(port)],
         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -102,7 +131,7 @@ def main():
     args = [arg for arg in sys.argv[1:] if arg != "--background"]
     if len(args) not in (1, 2):
         sys.exit(__doc__)
-    root = os.path.abspath(args[0])
+    root = os.path.realpath(args[0])
     if not os.path.isfile(os.path.join(root, "index.html")):
         sys.exit(f"No index.html in {root}")
     port = args[1] if len(args) == 2 else "4170"
@@ -115,14 +144,14 @@ def main():
     def handler(*args):
         return Handler(*args, directory=root)
 
-    for port in range(first, first + 20):
+    for port in range(first, first + PORTS):
         try:
             server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
             break
         except OSError:
             continue
     else:
-        sys.exit(f"No free port from {first} to {first + 19}")
+        sys.exit(f"No free port from {first} to {first + PORTS - 1}")
     print(f"http://127.0.0.1:{port}/", flush=True)  # not localhost: it can lead to another server on IPv6
     threading.Thread(target=stop_when_idle, args=(server,), daemon=True).start()
     try:

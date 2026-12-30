@@ -8,13 +8,13 @@
   document.body.append(switcher);
 
   function show() {
-    const [id, wanted] = location.hash.slice(1).split('/');
+    const [id, wanted] = decodeURIComponent(location.hash.slice(1)).split('/');
     const screen = screens.find(s => s.id === id) || screens[0];
     if (!screen) return;
     screens.forEach(s => { s.hidden = s !== screen; });
 
     // States come from data-states="normal: Normal | over: Over time" on the screen or, without it, from its data-state blocks.
-    const blocks = [...screen.querySelectorAll('[data-state][data-label]')];
+    const blocks = [...screen.querySelectorAll(screen.dataset.states ? ':scope > [data-state], [data-state][data-label]' : '[data-state][data-label]')];
     const states = screen.dataset.states
       ? screen.dataset.states.split('|').map(part => {
           const [name, ...label] = part.split(':');
@@ -24,7 +24,12 @@
     const active = states.find(s => s.name === wanted) || states[0];
     blocks.forEach(b => { b.hidden = b.dataset.state !== active?.name; });
     // <b data-in="over late">61</b>: shows only in those states.
-    screen.querySelectorAll('[data-in]').forEach(el => { el.hidden = !el.dataset.in.split(/\s+/).includes(active?.name); });
+    screen.querySelectorAll('[data-in]').forEach(el => {
+      const names = el.dataset.in.trim().split(/\s+/);
+      const unknown = names.filter(name => !states.some(s => s.name === name));
+      if (unknown.length) console.warn(`#${screen.id}: data-in names a state that is not on the list:`, unknown.join(', '));
+      el.hidden = states.length > 0 && !names.includes(active.name);
+    });
     switcher.hidden = states.length < 2;
     switcher.style.display = switcher.hidden ? 'none' : '';
     switcher.replaceChildren(...states.map(s => {

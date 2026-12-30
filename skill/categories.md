@@ -1,6 +1,6 @@
 # Question catalog
 
-Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections closed on 2026-12-22. All five levels are closed. Main flow amended on 2026-12-23: the competitor's key screen. Edge cases and connections amended on 2026-12-30, after the first full session: the kit proposes the answers, and late features get a version.
+Status: idea and main flow levels closed on 2026-11-30. Features and variants closed on 2026-12-02. Edge cases closed on 2026-12-21. Connections closed on 2026-12-22. All five levels are closed. Main flow amended on 2026-12-23: the competitor's key screen. Edge cases and connections amended on 2026-12-30, after the first idea through all five levels: the kit proposes the answers, and late features get a version.
 
 ## Level 1: idea
 
@@ -138,7 +138,7 @@ For each candidate the kit says three things:
 
 What lands in MVP goes into the prototype. The rest goes to `for-the-team.md` with its version. The user can move any of them by hand.
 
-A feature can also come up later, in levels 4 and 5. It gets the same three things before that level closes, and the user says whether to build it now or leave it as "MVP, not in the prototype".
+A feature can also come up later, in levels 4 and 5. It gets the same three things before that level closes, and the user says whether to build it now or leave it as "MVP, not in the prototype". If it is built, its edge cases and connections are asked too.
 
 The effort is a rough estimate, made with no architecture in sight. It is marked as an estimate, and it is the first thing the team corrects.
 

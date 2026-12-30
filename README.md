@@ -136,9 +136,9 @@ A folder for each idea, with its own git history:
 
 ## Status
 
-All five levels have been through a full session with a real idea, Method Marks. It ended in "clarify first": the prototype holds together, but nobody has yet checked that an AI can mark real handwriting well enough.
+All five levels have been used with a real idea, Method Marks, over several sessions. It ended in "clarify first": its ten connections are simulated, using the papers needs permission from the exam board, and nobody has yet checked how well an AI marks real handwriting.
 
-That session also showed seven things to fix in the kit. They are fixed and tested one by one, but not yet in another full session. The skill has not been tested in Codex. Feedback is welcome.
+Those sessions showed seven things to fix in the kit. The fixes to the pages and the server are tested. The changes to how it asks its questions have not been used in a session yet. The skill has not been tested in Codex. Feedback is welcome.
 
 It is for new products and throwaway prototypes. It does not add features to an existing product, and the prototype is not code to build on.
 

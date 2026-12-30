@@ -63,7 +63,7 @@ Read this before writing any screen. Three mistakes come out by default when wri
 
 The menu (`sidebar`, `scrollbar`, `topbar`, `menu-button`) is already in the shell: only change its links. That shell is for a computer. For a tablet or a phone, see "Device". For rounder corners, set `--radius` next to `--primary` in `index.html`.
 
-Open a dialog with `document.getElementById('dlg').showModal()`. Dark mode is `<html class="dark">`.
+Open a dialog with `document.getElementById('dlg').showModal()`. Dark mode is `<html class="dark">`: change `--primary` and `--primary-foreground` in `index.html` too, or the main button is black on black.
 
 ## Device
 
@@ -104,7 +104,7 @@ No decorative animation: the prototype is there to test the flow.
 
 ## States
 
-One `<div data-state="normal" data-label="Normal">` per state inside the screen, all of them with a label and the normal one first. Everything else in the screen shows in every state. `app.js` draws the switcher when there are two or more. `#result/empty` opens a screen in a state.
+One `<div data-state="normal" data-label="Normal">` per state inside the screen, all of them with a label and the normal one first. Everything else in the screen shows in every state. The name is short, with no spaces or accents (`empty`); the label goes in the user's language. `app.js` draws the switcher when there are two or more. `#result/empty` opens a screen in a state.
 
 When the layout stays and only some data changes, do not write empty blocks. List the states on the screen, `name: Label` separated by `|`, and say in which ones each piece shows. What has no `data-in` shows in all of them:
 
@@ -115,4 +115,4 @@ When the layout stays and only some data changes, do not write empty blocks. Lis
 </section>
 ```
 
-Use one way or the other on a screen. `data-in` also works inside a screen with blocks.
+Do not wrap that content in a `normal` block: it would disappear in the other states. If a screen already has blocks and a new state only changes data, add `data-states` with every state, the ones with a block included, and `data-in` on the data outside the blocks.
